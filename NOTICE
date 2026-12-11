@@ -2,4 +2,5 @@ FluidGraph includes part of live-vector-space 0.3.0 (https://github.com/devkanch
 copyright 2026 Devieswar Kancheti, licensed under the Apache License 2.0 (fluidgraph/lvs/LICENSE).
 
 Changed from the original, in fluidgraph/lvs: only the language lexers (langs.py) and the numbered pieces (codemap.py)
-are carried; langs.py reads regular expressions inside template strings and the slashes of JSX tags.
+are carried; langs.py reads regular expressions inside template strings and the slashes of JSX tags; codemap.py hides
+Python's warnings about the files it reads.

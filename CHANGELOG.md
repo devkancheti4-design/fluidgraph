@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- `build` no longer prints Python's warnings about odd escapes in the files it reads.
+
 ## 1.0.0
 
 First release.

@@ -1,6 +1,7 @@
 """codemap.py - lvs's numbered pieces: a file cut at its natural starts, every byte kept, and the words of each piece."""
 
 import ast
+import warnings
 import io
 import re
 
@@ -44,7 +45,9 @@ def split_pieces(text):
 
 def intent_of(source):
     try:
-        doc = ast.get_docstring(ast.parse(source))
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")            # an odd escape in the file being read is not our news
+            doc = ast.get_docstring(ast.parse(source))
     except (SyntaxError, ValueError):
         doc = None
     line = doc.strip().splitlines()[0] if doc and doc.strip() else ""

@@ -398,6 +398,14 @@ class Commands(Shop):
         self.assertEqual(run("uninstall")[0], 0)
         self.assertFalse(os.path.exists(os.path.join(self.root, ".mcp.json")))
 
+    def test_a_build_prints_no_warnings_about_the_code_it_reads(self):
+        write(self.root, {"odd.py": '"""an odd \\[ escape"""\nX = "\\z"\n'})
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONWARNINGS"}
+        env["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
+        r = subprocess.run([sys.executable, "-m", "fluidgraph", "build"], capture_output=True, text=True, cwd=self.root, env=env, timeout=60)
+        self.assertEqual(r.returncode, 0)
+        self.assertNotIn("Warning", r.stdout + r.stderr)
+
     def test_never_a_whole_home_folder(self):
         self.assertNotEqual(run("build", self.home)[0], 0)
         self.assertFalse(os.path.exists(os.path.join(self.home, ".fluidgraph")))
