@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluidgraph"
+dynamic = ["version"]
+description = "A code graph that bolts onto 41 coding assistants: who calls what, what a change reaches, which tests to run. No model, no network, no dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-FluidGraph-1.0"
+license-files = ["LICENSE", "NOTICE", "src/fluidgraph/lvs/LICENSE"]
+authors = [{name = "Devieswar Kancheti"}]
+dependencies = []
+keywords = ["code graph", "coding agent", "call graph", "mcp", "claude code", "codex", "cursor", "gemini cli", "copilot"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+]
+
+[project.urls]
+Homepage = "https://github.com/devkancheti4-design/fluidgraph"
+Documentation = "https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/commands.md"
+Changelog = "https://github.com/devkancheti4-design/fluidgraph/blob/main/CHANGELOG.md"
+Issues = "https://github.com/devkancheti4-design/fluidgraph/issues"
+
+[project.scripts]
+fluidgraph = "fluidgraph.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "fluidgraph.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"fluidgraph.lvs" = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

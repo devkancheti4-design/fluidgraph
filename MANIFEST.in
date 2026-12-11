@@ -1,0 +1,4 @@
+include CHANGELOG.md NOTICE
+graft docs
+graft tests
+global-exclude __pycache__ *.pyc
