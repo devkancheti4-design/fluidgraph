@@ -123,12 +123,28 @@ Matching by name alone finds more calls, but most of what it reports is wrong.
 
 Speed: a codebase of 1,231 files and 318,408 lines builds in about 4 seconds on a laptop. A hook takes about 0.15 seconds.
 
-**Not measured yet:** whether FluidGraph saves tokens or improves an assistant's work compared with plain search.
+### With Claude Code, against plain search and graphify
+
+48 questions on joblib and scikit-learn, each answered by Claude Code (Sonnet 5.5) three ways, graded against what the
+programs' own tests really ran ([the full test, data and scripts](https://github.com/devkancheti4-design/fluidgraph/tree/main/bench/plain-search)):
+
+| | Answer score (F1) | Cost | Tokens | Time |
+|---|---|---|---|---|
+| Claude Code alone | **0.94** | $9.76 | 14.3M | 30.6 min |
+| with FluidGraph | 0.84 | **$6.07** | **7.6M** | **20.0 min** |
+| with graphify | 0.90 | $8.76 | 13.7M | 29.8 min |
+
+FluidGraph made Claude Code 38% cheaper and 35% faster, but less right: it lost answers on "which tests reach this?"
+questions, where Claude trusted FluidGraph's list of tests (it misses tests that reach code only at run time, and lists
+tests that can reach a function rather than tests that do). On "who calls this?" questions all three were about as
+right, and FluidGraph was the cheapest.
 
 ## Limits
 
 - **It misses some calls.** In Python, the text can't always tell which class an object belongs to. When that happens,
   `callers` says so and lists the calls that might also count.
+- **`tests` lists tests that can reach a definition, not tests that do.** A test that reaches it only through an
+  object chosen at run time can be missing. Check the list before trusting it.
 - **Only Python links were measured.** Links in the other 31 languages were only spot-checked.
 - **Only Claude Code was tried for real.** Installing and removing was tested for all 41 assistants.
 - **Windows is untested.**
