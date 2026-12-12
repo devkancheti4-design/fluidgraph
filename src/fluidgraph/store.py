@@ -361,8 +361,28 @@ class Project:
     def _write(self, done, gone, say):
         db = self.db
         ids = {p: i for p, i in db.execute("SELECT path, id FROM files")}
+        before_paths = sorted(ids)
         changed_names, words_off, words_on = set(), defaultdict(set), defaultdict(set)
         index_changed = False
+        classes = set()                                     # names of classes whose parents changed
+
+        def stands(fid):
+            """what a file's classes extend and what it imports, before the change"""
+            names = dict(db.execute("SELECT idx, name FROM defs WHERE file=?", (fid,)))
+            row = db.execute("SELECT bases, imports FROM files WHERE id=?", (fid,)).fetchone()
+            return pairs(json.loads(row[0]), names), {tuple(m[:3]) for m in json.loads(row[1])}
+
+        def pairs(calls, names):
+            return {(names.get(c[4], ""), c[0]) for c in calls if c[5] == "base"}
+
+        def differ(old, new, lang):
+            nonlocal index_changed
+            for a, b in old[0] ^ new[0]:
+                classes.update((a, b))
+            for _, name, alias in old[1] ^ new[1]:
+                if name == "*" or not name and R.family(lang) in R.LOOSE:
+                    index_changed = True
+                changed_names.update((name, alias))
 
         def drop_words(fid):
             for k, body in db.execute("SELECT id, body FROM pieces WHERE file=?", (fid,)).fetchall():
@@ -372,6 +392,7 @@ class Project:
             if p not in ids:
                 continue
             fid = ids.pop(p)
+            differ(stands(fid), (set(), set()), L.lang_of(p) or "")
             drop_words(fid)
             changed_names |= {n for n, in db.execute("SELECT name FROM defs WHERE file=?", (fid,))}
             db.execute("DELETE FROM links WHERE file=? OR dst IN (SELECT id FROM defs WHERE file=?)", (fid, fid))
@@ -384,7 +405,9 @@ class Project:
         nextdef = max(db.execute("SELECT MAX(id) FROM defs").fetchone()[0] or 0, int(self.get("last_def", 0)))
         for p in sorted(done):
             d = done[p]
-            names = " ".join(sorted({c[0] for c in d["calls"]}))
+            names = " ".join(sorted({c[0] for c in d["calls"]} | {m[1] for m in d["imports"] if m[1] not in ("", "*", m[2])}))
+            new = (pairs(d["calls"], dict(enumerate(x[0] for x in d["defs"]))), {tuple(m[:3]) for m in d["imports"]})
+            differ(stands(ids[p]) if p in ids else (set(), set()), new, d["lang"])
             imports = json.dumps(d["imports"], separators=(",", ":"))
             bases = json.dumps([c for c in d["calls"] if c[5] == "base"], separators=(",", ":"))
             calls = zlib.compress(json.dumps(d["calls"], separators=(",", ":")).encode(), 6)
@@ -434,7 +457,7 @@ class Project:
         self.set("last_piece", piece)
         self.set("last_def", nextdef)
         self._words(words_off, words_on)
-        return self._link(set(done), changed_names, index_changed, say)
+        return self._link(set(done), changed_names, index_changed, say, classes, before_paths)
 
     def _words(self, off, on):
         db = self.db
@@ -450,7 +473,7 @@ class Project:
             elif row:
                 db.execute("DELETE FROM words WHERE word=?", (w,))
 
-    def _link(self, read, names, everything, say):
+    def _link(self, read, names, everything, say, classes=(), before=()):
         """Turn calls into links again: of the files just read, and of every file that uses a name whose definitions changed"""
         db = self.db
         if say:
@@ -470,24 +493,40 @@ class Project:
             for x in ds:
                 x[3] = spot.get(x[3], -1) if x[3] else -1
             defs[f] = [X.Def(*x) for x in ds]
-        todo = [f for f, r in enumerate(rows) if everything or r[1] in read or (names and not names.isdisjoint(r[3].split()))]
-        wanted = set(todo)
-        data = []
-        for f, (fid, path, lang, _n, imports, bases) in enumerate(rows):
-            if f in wanted:
-                blob = db.execute("SELECT calls FROM files WHERE id=?", (fid,)).fetchone()[0]
-                calls = [X.Call(*c) for c in json.loads(zlib.decompress(blob))]
-            else:
-                calls = [X.Call(*c) for c in json.loads(bases)] if bases != "[]" else []
-            data.append(dict(defs=defs[f], calls=calls, imports=[X.Import(*m) for m in json.loads(imports)]))
-        res = R.Resolver([(r[1], r[2]) for r in rows], data, *self._packages())
+        data = [dict(defs=defs[f], calls=[X.Call(*c) for c in json.loads(r[5])] if r[5] != "[]" else [], imports=[X.Import(*m) for m in json.loads(r[4])])
+                for f, r in enumerate(rows)]
+        packages = self._packages()
+        res = R.Resolver([(r[1], r[2]) for r in rows], data, *packages)
         flat = [number[f][i] for f, i, _ in res.defs]
+        moved, paths = set(), [r[1] for r in rows]
+        if before and not everything and set(before) != set(paths):    # files came or went: some imports may now mean something else
+            was = R.Paths(list(before), *packages)
+            for f, (fid, path, lang, *_rest) in enumerate(rows):
+                for m in data[f]["imports"]:
+                    old = {before[i] for i in was.find(path, lang, m.target, m.name)}
+                    new = {paths[i] for i in res.paths.find(path, lang, m.target, m.name)}
+                    if old != new or not new and was.known(m.target, lang) != res.paths.known(m.target, lang):
+                        moved.add(f)
+                        names.update(x for x in (m.name, m.alias) if x)
+                        everything = everything or m.name == "*" or not m.name and R.family(lang) in R.LOOSE
+        if names and not everything:                                   # a base class's name now means something else
+            for d in data:
+                for c in d["calls"]:
+                    if c.owner >= 0 and (c.name in names or c.recv.split(".")[0] in names):
+                        classes = set(classes) | names | {d["defs"][c.owner].name, c.name}
+        if classes and not everything:                                 # what a class inherits changed: every call of what it can inherit
+            kin = {(fam, c) for c in classes for fam in {k[0] for k in res.by_name}}
+            kin |= {(fam, x) for fam, c in kin for x in res.ancestors(fam, c) | res.below(fam, c)}
+            names |= {name for (fam, name), cs in res.holders.items() if any((fam, c) in kin for c in cs)}
+        todo = [f for f, r in enumerate(rows) if everything or f in moved or r[1] in read or (names and not names.isdisjoint(r[3].split()))]
         for f in todo:
             fid = rows[f][0]
+            blob = db.execute("SELECT calls FROM files WHERE id=?", (fid,)).fetchone()[0]
+            calls = [X.Call(*c) for c in json.loads(zlib.decompress(blob))]
             db.execute("DELETE FROM links WHERE file=?", (fid,))
             db.execute("DELETE FROM loose WHERE file=?", (fid,))
             out, loose = {}, set()
-            for c in data[f]["calls"]:
+            for c in calls:
                 got = res.words(f, c)
                 if not got:
                     continue

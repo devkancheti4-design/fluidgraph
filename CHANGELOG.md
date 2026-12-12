@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2
+
+- A bare call of one of Python's own names, such as `open(...)` or `next(...)`, links to your code only when that file
+  defines or imports the name. Before, it could link to a method of the same name. The same goes for JavaScript and Go.
+- Calls of inherited methods are found: classes that extend `Base[T]`, calls of `super().method()`, and base classes or
+  functions imported under another name.
+- `callers`, `affected` and `explain` no longer say that nothing uses a definition when some uses are likely. They list
+  the likely ones.
+- A library imported under a name that a file of yours also has is no longer taken for your file.
+- Java and languages like it: an inherited method called without a receiver links to the class that defines it.
+- The LINK law was made again from calls read this way.
+- When a class gets a different base class, the links of everything that inherits from it are updated.
+
 ## 1.0.1
 
 - `build` no longer prints Python's warnings about odd escapes in the files it reads.

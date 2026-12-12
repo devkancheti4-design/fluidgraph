@@ -28,9 +28,33 @@ CALLABLE = {"func", "method", "class", "type", "macro"}
 MAX_CANDIDATES = 40             # a name defined more often than this is a common word, not a link, unless scope settles it
 SELF = {"self", "this", "cls", "Self", "@", "$this", "static", "super", "parent", "base", "super()", "me"}
 SUPER = {"super", "parent", "base", "super()"}
-BARE_MEMBERS = {"jvm", "csharp", "c", "swift", "ruby", "php", "dart", "solidity"}     # a class calls its own methods without a receiver
+BARE_MEMBERS = {"jvm", "csharp", "c", "swift", "ruby", "dart", "solidity"}     # a class calls its own methods without a receiver
+NEVER_BARE = {"python", "js", "go", "rust", "php"}              # a name with no receiver never means a method
+BUILTIN = {                                                     # the language's own names: a project's only where the file says so
+    "python": set("""abs aiter all anext any ascii bin bool breakpoint bytearray bytes callable chr classmethod compile complex copyright
+        credits delattr dict dir divmod enumerate eval exec exit filter float format frozenset getattr globals hasattr hash help hex id
+        input int isinstance issubclass iter len license list locals map max memoryview min next object oct open ord pow print property
+        quit range repr reversed round set setattr slice sorted staticmethod str sum super tuple type vars zip __import__
+        ArithmeticError AssertionError AttributeError BaseException BaseExceptionGroup BlockingIOError BrokenPipeError BufferError
+        BytesWarning ChildProcessError ConnectionAbortedError ConnectionError ConnectionRefusedError ConnectionResetError
+        DeprecationWarning EOFError EncodingWarning EnvironmentError Exception ExceptionGroup FileExistsError FileNotFoundError
+        FloatingPointError FutureWarning GeneratorExit IOError ImportError ImportWarning IndentationError IndexError InterruptedError
+        IsADirectoryError KeyError KeyboardInterrupt LookupError MemoryError ModuleNotFoundError NameError NotADirectoryError
+        NotImplementedError OSError OverflowError PendingDeprecationWarning PermissionError ProcessLookupError PythonFinalizationError
+        RecursionError ReferenceError ResourceWarning RuntimeError RuntimeWarning StopAsyncIteration StopIteration SyntaxError
+        SyntaxWarning SystemError SystemExit TabError TimeoutError TypeError UnboundLocalError UnicodeDecodeError UnicodeEncodeError
+        UnicodeError UnicodeTranslateError UnicodeWarning UserWarning ValueError Warning ZeroDivisionError""".split()),
+    "js": set("""AbortController Array ArrayBuffer BigInt Blob Boolean CustomEvent Date Error Event EventTarget File FormData Function Headers
+        Image Intl Map Math Node Notification Number Object Promise Proxy Range RangeError Reflect RegExp Request Response Set String
+        Symbol Text TypeError URL URLSearchParams WeakMap WeakSet WebSocket Worker alert atob btoa cancelAnimationFrame clearInterval
+        clearTimeout confirm decodeURIComponent encodeURIComponent fetch isFinite isNaN parseFloat parseInt prompt queueMicrotask
+        requestAnimationFrame require setInterval setTimeout structuredClone""".split()),
+    "go": set("append cap clear close complex copy delete imag len make max min new panic print println real recover".split()),
+}
 LOOSE = {"c", "ruby", "php", "shell", "solidity", "nim", "julia", "lua", "perl", "r", "css", "proto", "hcl", "powershell", "swift"}
 INDEXES = {"__init__", "index", "mod", "lib", "main", "doc"}
+INDEX_OF = {".py": {"__init__"}, ".js": {"index"}, ".jsx": {"index"}, ".mjs": {"index"}, ".cjs": {"index"}, ".ts": {"index"}, ".tsx": {"index"},
+            ".mts": {"index"}, ".cts": {"index"}, ".rs": {"mod", "lib", "main"}}                  # the file that stands for its folder
 C_BODY = (".c", ".cc", ".cpp", ".cxx", ".m", ".mm")
 
 
@@ -43,6 +67,11 @@ def stem(path):
     dot = tail.find(".", 1)
     tail = tail[:dot] if dot > 0 else tail
     return (head + "/" if head else "") + tail
+
+
+def index_of(path):
+    """True if the file stands for its whole folder: __init__.py, index.ts, mod.rs"""
+    return stem(path).rsplit("/", 1)[-1] in INDEX_OF.get(posixpath.splitext(path)[1].lower(), INDEXES)
 
 
 def _snake(word):
@@ -61,7 +90,7 @@ class Paths:
         self.paths = paths
         self.stems = [stem(p) for p in paths]
         self.exact = {p: i for i, p in enumerate(paths)}
-        self.is_index = [x.rsplit("/", 1)[-1] in INDEXES for x in self.stems]
+        self.is_index = [index_of(p) for p in paths]
         self.dir_of = [posixpath.dirname(p) for p in paths]
         self.by_stem = defaultdict(list)
         self.by_last = defaultdict(list)
@@ -71,7 +100,7 @@ class Paths:
             self.by_stem[s].append(i)
             parts = s.split("/")
             self.by_last[parts[-1]].append(i)
-            if parts[-1] in INDEXES and len(parts) > 1:
+            if self.is_index[i] and len(parts) > 1:
                 self.by_last[parts[-2]].append(i)
                 self.by_stem["/".join(parts[:-1])].append(i)
             d = "/".join(parts[:-1])
@@ -81,6 +110,20 @@ class Paths:
         self.packages = packages or {}                     # JavaScript package name -> folder
         self.go_modules = go_modules or {}                 # Go module path -> folder
         self.memo = {}
+        self._tops = None
+
+    def python_tops(self):
+        """what an `import x` in a Python file of the project can mean that is the project's own: its outermost packages and modules"""
+        if self._tops is None:
+            self._tops = set()
+            for i, p in enumerate(self.paths):
+                if p.endswith((".py", ".pyi")):
+                    d, last = self.dir_of[i], self.stems[i].rsplit("/", 1)[-1]
+                    while d and (d + "/__init__") in self.by_stem:
+                        d, _, last = d.rpartition("/") if "/" in d else ("", "", d)
+                    self._tops.add(last)
+                    self._tops.update(x for x in d.split("/") if x)      # folders without an __init__ can be packages too
+        return self._tops
 
     def near(self, hits, frm):
         """hits ordered by how much of their path they share with the file `frm`, best only when there are many"""
@@ -109,8 +152,12 @@ class Paths:
                 out.append(i)
         return self.near(out, frm)
 
-    def known(self, target):
-        """True if the project has a file or folder called like any part of what is imported"""
+    def known(self, target, lang=""):
+        """True if what is imported may be the project's own"""
+        if lang == "python":
+            return target.startswith(".") or target.split(".")[0] in self.python_tops()
+        if lang == "rust" and target.split("::")[0] in ("crate", "self", "super"):
+            return True
         parts = [p for p in re.split(r"[./\\:]+", target) if p and p not in ("self", "crate", "super", "@", "~", "src", "lib")]
         if target.startswith("."):
             return True
@@ -129,8 +176,7 @@ class Paths:
 
     def _index(self, i):
         s = self.stems[i]
-        head, _, last = s.rpartition("/")
-        return head if last in INDEXES else s
+        return s.rpartition("/")[0] if self.is_index[i] else s
 
     def at(self, rel):
         """files at a path relative to the project, with or without an extension"""
@@ -319,7 +365,7 @@ class Resolver:
                 if self.cls[n]:
                     self.holders[(fam, x.name)].add(self.cls[n])
         self.imports = [None] * len(files)
-        self._bases, self._up, self._src, self._owner = None, {}, {}, {}
+        self._bases, self._up, self._src, self._owner, self._down, self._below, self._real = None, {}, {}, {}, None, {}, {}
 
     # ---- what a file imports -----------------------------------------------------------------------------
 
@@ -334,7 +380,7 @@ class Resolver:
             for m in (self.data[f] or {}).get("imports", ()):
                 hits = self.paths.find(path, lang, m.target, m.name)
                 if not hits:
-                    if m.alias and m.alias != "*" and not self.paths.known(m.target):
+                    if m.alias and m.alias != "*" and not self.paths.known(m.target, lang):
                         outside.add(m.alias)
                     continue
                 whole.update(hits)
@@ -348,6 +394,38 @@ class Resolver:
             outside.difference_update(names, modules)
             got = self.imports[f] = (whole, names, modules, star, outside)
         return got
+
+    def real(self, f, name):
+        """what file f's name for something is called where it is defined: `from x import a as b` makes b an a"""
+        got = self._real.get(f)
+        if got is None:
+            got = self._real[f] = {m.alias: m.name for m in (self.data[f] or {}).get("imports", ())
+                                   if m.alias and m.name and m.alias != m.name and m.name not in ("*", "default")}
+        return got.get(name, name) if got else name
+
+    def bound(self, f, name, owner=-1):
+        """True if file f itself defines or imports the bare name: at its top, around the place `owner`, or by a star import"""
+        _, names, modules, star, _ = self.imported(f)
+        if name in names or name in modules or f in self.tops.get(name, ()) or any(m.alias == name for m in self.data[f].get("imports", ())):
+            return True
+        ds = self.data[f]["defs"]
+        at, around = owner, set()
+        while owner >= 0:
+            around.add(owner)
+            owner = ds[owner].parent
+        if any(x.name == name and x.parent in around and (x.parent == at or ds[x.parent].kind not in ("class", "type")) for x in ds if x.parent >= 0):
+            return True                                   # a class's own names are seen bare only in the class body itself
+        tops = self.tops.get(name, ())
+        if family(self.files[f][1]) == "go":              # one package: one folder
+            return any(self.paths.dir_of[g] == self.paths.dir_of[f] for g in tops)
+        return bool(tops and star) and not tops.isdisjoint(self.sources(star, name))
+
+    def foreign(self, f, name, recv="", owner=-1):
+        """True if a name in file f is certainly not the project's: a library's, or the language's own"""
+        if (recv.split(".")[0] if recv else name) in self.imported(f)[4]:
+            return True
+        fam = family(self.files[f][1])                    # in Python a bare name that the file neither defines nor imports is a variable
+        return not recv and (fam == "python" or name in BUILTIN.get(fam, ())) and not self.bound(f, name, owner)
 
     def sources(self, hits, name):
         """The files `name` can come from when it is taken from the files `hits`: those, and, through a package's index
@@ -383,8 +461,8 @@ class Resolver:
                 if d:
                     fam = family(lang)
                     for c in d["calls"]:
-                        if c.how == "base" and c.owner >= 0:
-                            b[(fam, d["defs"][c.owner].name)].add(c.name)
+                        if c.how == "base" and c.owner >= 0 and not self.foreign(f, c.name, c.recv):
+                            b[(fam, d["defs"][c.owner].name)].add(c.name if c.recv else self.real(f, c.name))
             self._bases = b
         return self._bases
 
@@ -400,6 +478,25 @@ class Resolver:
             seen.discard(name)
             self._up[key] = seen
         return self._up[key]
+
+    def below(self, fam, name):
+        """the classes written to extend class `name`, theirs, and so on"""
+        if self._down is None:
+            self._down = defaultdict(set)
+            for (fm, c), ups in self.bases().items():
+                for u in ups:
+                    self._down[(fm, u)].add(c)
+        key = (fam, name)
+        if key not in self._below:
+            seen, todo = set(), [name]
+            while todo and len(seen) < 400:
+                for x in self._down.get((fam, todo.pop()), ()):
+                    if x not in seen:
+                        seen.add(x)
+                        todo.append(x)
+            seen.discard(name)
+            self._below[key] = seen
+        return self._below[key]
 
     def class_of(self, d, i):
         """the name of the class definition i of file data d sits in, or """""
@@ -447,16 +544,63 @@ class Resolver:
     def candidates(self, f, call):
         """Definition numbers the call could mean"""
         path, lang = self.files[f]
-        if (call.recv.split(".")[0] if call.recv else call.name) in self.imported(f)[4]:
-            return []                                     # it comes from a library, not from this project
-        got = self.by_name.get((family(lang), call.name), ())
+        fam = family(lang)
+        if self.foreign(f, call.name, call.recv, call.owner):
+            return []                                     # it comes from a library or the language, not from this project
+        name = call.name if call.recv or f in self.tops.get(call.name, ()) else self.real(f, call.name)
+        got = self.by_name.get((fam, name), ())
         if call.how in ("call", "new"):
             got = [n for n in got if self.defs[n][2].kind in CALLABLE or self.defs[n][2].kind in ("table", "const") and lang in ("sql", "go", "scala")]
         elif call.how == "base":
             got = [n for n in got if self.defs[n][2].kind in ("class", "type")]
         if not self.test[f]:                              # code never means a test's own helper when the project has the real thing
             got = [n for n in got if not self.test[self.defs[n][0]]] or got
+        if not call.recv:
+            return [n for n in got if self.in_reach(f, call, n, fam)] if fam in NEVER_BARE else list(got)
+        # an object whose class the text tells: only what that class has, its own or inherited, or a class below it has instead
+        mine = self.real(f, call.rtype) if call.rtype else self.caller_class(f, call.owner) if call.recv in SELF else ""
+        if mine:
+            up = call.recv in SUPER
+            can = set(self.owners_of(fam, mine, name, up))
+            if not up:
+                holders = self.holders.get((fam, name), ())
+                can.update(c for c in self.below(fam, mine) if c in holders)
+            some = [n for n in got if self.cls[n] in can]
+            if some:
+                return self.that_class(f, some)
+            if up:                                        # never the one it is called from
+                return [n for n in got if self.cls[n] != mine or self.defs[n][0] != f]
         return list(got)
+
+    def that_class(self, f, got):
+        """of several classes with one name, the one file f itself defines or imports"""
+        files = defaultdict(set)
+        for n in got:
+            files[self.cls[n]].add(self.defs[n][0])
+        names = self.imported(f)[1]
+        for c, gs in files.items():
+            if len(gs) > 1:
+                alias = next((a for a, real in self._real.get(f, {}).items() if real == c), c)
+                meant = {f} & gs or gs & set(self.sources(names.get(alias, ()), c))
+                if meant:
+                    got = [n for n in got if self.cls[n] != c or self.defs[n][0] in meant]
+        return got
+
+    def in_reach(self, f, call, n, fam):
+        """False if a name with no receiver can't mean definition n: a method, or a function inside some other function"""
+        g, _, x = self.defs[n]
+        if x.parent < 0:
+            return x.kind != "method"
+        ds = self.data[g]["defs"]
+        inside = ds[x.parent].kind in ("func", "method")
+        if g == f and (inside or x.kind == "method" or fam == "python"):
+            o = call.owner                                # in scope only in the body it is written in (a method: the class body)
+            while o >= 0:
+                if o == x.parent:
+                    return inside or o == call.owner
+                o = ds[o].parent
+            return False
+        return fam != "python" and x.kind != "method" and (not inside or fam == "js")     # `const { sdk } = install()`: install's own
 
     def home(self, f, call, n):
         """The HOME bit: the call, as it is written, points at definition n's own home"""
@@ -470,7 +614,7 @@ class Resolver:
                 if fam in BARE_MEMBERS and cls:                                       # a method called from its own class
                     mine = self.caller_class(f, call.owner)
                     return bool(mine) and cls in self.owners_of(fam, mine, call.name)
-                return False
+                return g == f and 0 <= x.parent == call.owner                         # written in the class body itself
             if g == f:                                     # in scope: top level, or inside a definition the call is inside too
                 p, o = x.parent, call.owner
                 if p < 0:
@@ -479,20 +623,20 @@ class Resolver:
                     if o == p:
                         return True
                     o = self.data[f]["defs"][o].parent
-                return False
+                return self.data[f]["defs"][p].kind == "module" and any(m.alias == call.name for m in self.data[f]["imports"])
             if call.name in names:
-                return x.parent < 0 and g in self.sources(names[call.name], call.name)
+                return x.parent < 0 and g in self.sources(names[call.name], x.name)
             if lang == "go":                               # one package: one folder
                 return posixpath.dirname(path) == posixpath.dirname(self.files[g][0])
             return x.parent < 0 and g in self.sources(star, call.name)
         head, last = call.recv.split(".")[0], call.recv.rsplit(".", 1)[-1]
         if call.rtype:
-            return bool(cls) and cls in self.owners_of(fam, call.rtype, call.name)
+            return bool(cls) and cls in self.owners_of(fam, self.real(f, call.rtype), call.name)
         if call.recv in SELF:
             mine = self.caller_class(f, call.owner)
             return bool(cls and mine) and cls in self.owners_of(fam, mine, call.name, call.recv in SUPER)
         if cls:
-            return last == cls or last.replace("_", "").lower() == cls.replace("_", "").lower()
+            return cls in (last, self.real(f, last)) or last.replace("_", "").lower() == cls.replace("_", "").lower()
         if last in modules:
             return x.parent < 0 and g in self.sources(modules[last], call.name)
         if head in modules:
@@ -504,10 +648,12 @@ class Resolver:
         g, _, x = self.defs[n]
         whole, names, modules, star, _ = self.imported(f)
         c = 0 if count <= 1 else 1 if count <= 3 else 2 if count <= 8 else 3
-        imp = g != f and (g in whole or call.name in names and g in self.sources(names[call.name], call.name)
+        imp = g != f and (g in whole or call.name in names and g in self.sources(names[call.name], x.name)
                           or bool(call.recv) and g in self.sources(modules.get(call.recv.split(".")[0], ()), call.name))
         near = self.paths.dir_of[f] == self.paths.dir_of[g]
-        return (c | (g == f) << 2 | bool(imp) << 3 | bool(call.recv) << 4 | bool(self.home(f, call, n)) << 5
+        home = bool(self.home(f, call, n))
+        dot = bool(call.recv) or home and x.kind == "method" and family(self.files[f][1]) in BARE_MEMBERS      # save() in a class is this.save()
+        return (c | (g == f) << 2 | bool(imp) << 3 | dot << 4 | home << 5
                 | (x.kind == "method") << 6 | near << 7)
 
     def words(self, f, call):
@@ -515,9 +661,17 @@ class Resolver:
         got = self.candidates(f, call)
         if not got:
             return []
-        count = len(got)
+
+        def many(ns):                                    # overloads count once, and so do a class and its constructor
+            return len({(self.defs[n][0], re.sub(r"(^|\.)(\w+)\.\2$", r"\1\2", self.defs[n][2].qual)) for n in ns})
+        count = many(got)
         if count > MAX_CANDIDATES:                       # a common word: only what scope itself points at
             names = self.imported(f)[1]
             got = [n for n in got if self.defs[n][0] == f or self.defs[n][0] in names.get(call.name, ())
                    or (call.rtype or call.recv in SELF) and self.home(f, call, n)]
+        if call.recv or family(self.files[f][1]) in BARE_MEMBERS:      # the one it names is counted apart from the others
+            home = {n for n in got if self.home(f, call, n)}
+            if home:
+                mine, others = many(home), many(n for n in got if n not in home)
+                return [(n, self.word(f, call, n, mine if n in home else others)) for n in got]
         return [(n, self.word(f, call, n, count)) for n in got]

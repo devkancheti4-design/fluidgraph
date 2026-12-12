@@ -160,6 +160,9 @@ class _Py(ast.NodeVisitor):
         for d in node.decorator_list:
             self.use(d, "ref")
         for b in node.bases:
+            if isinstance(b, ast.Subscript):             # Base[int]: the class is Base
+                self.visit(b.slice)
+                b = b.value
             name = _dotted(b)
             if name:
                 recv, _, last = name.rpartition(".")

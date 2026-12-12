@@ -239,7 +239,7 @@ function pick(f, t) {
     const go = x => () => { look(F[x.f]); pick(F[x.f], x); };
     rows(`Used in ${many(t.in.length, "place")}`, t.in.map(([s, ff, ln]) => s >= 0 ? [T[s].name, base(F[ff].path) + ":" + ln, go(T[s])] : [F[ff].path, ":" + ln, () => { look(F[ff]); pick(F[ff]); }]), 40);
     rows(`Uses ${num(t.out.length)}`, t.out.map(([d, ln]) => [T[d].name, base(F[T[d].f].path) + ":" + T[d].line, go(T[d])]), 40);
-    if (!t.in.length && !t.out.length) panel.append(el("p", "Nothing here is seen to use it, and it uses nothing here.", "soft"));
+    if (!t.in.length && !t.out.length) panel.append(el("p", "No certain use of it here, and it uses nothing here for certain.", "soft"));
   } else {
     panel.append(el("h3", f.path)); if (f.doc) panel.append(el("div", f.doc)); panel.append(el("div", many(f.lines, "line"), "soft"));
     const to = list => list.slice().sort((a, b) => b[1] - a[1]).map(([i, n]) => [F[i].path, num(n), () => { look(F[i]); pick(F[i]); }]);

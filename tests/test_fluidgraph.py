@@ -187,6 +187,152 @@ class Links(Shop):
         self.p.update()
         self.assertNotIn("f", self.names(self.g.callers(self.g.one("round_up"))))
 
+    CLICKY = {
+        "cl/types.py": '''import typing as t
+
+T = t.TypeVar("T")
+
+
+class ParamType(t.Generic[T]):
+    def to_info_dict(self):
+        return {"name": self.name}
+
+    def fail(self, message):
+        raise ValueError(message)
+
+    def convert(self, value):
+        return value
+
+
+class BoolParamType(ParamType[bool]):
+    def convert(self, value):
+        if value is None:
+            self.fail("not a bool")
+        return bool(value)
+
+
+class Choice(ParamType):
+    def to_info_dict(self):
+        info = super().to_info_dict()
+        return info
+
+    def fail(self, message):
+        return super().fail(message.upper())
+
+    def convert(self, value):
+        return self.fail(value)
+''',
+        "cl/more.py": '''from .types import ParamType as PT
+
+
+class Path(PT):
+    def convert(self, value):
+        self.fail("no such path")
+''',
+        "cl/other.py": '''class Job:
+    def fail(self, why):
+        return why
+
+    def run(self):
+        self.fail("late")
+''',
+        "cl/files.py": '''class LazyFile:
+    def open(self):
+        return open(self.name)
+
+    def next(self):
+        return next(iter(self.lines))
+
+
+class Cycler:
+    def next(self):
+        return 1
+''',
+        "cl/use.py": '''def first(items):
+    with open("/dev/null", "w") as fh:
+        fh.write("")
+    return next(i for i in items)
+''',
+        "cl/own.py": '''def open(path):
+    return path
+
+
+def use():
+    return open("x")
+''',
+        "cl/took.py": '''from .own import open
+from .own import use as go
+
+
+def f():
+    return open("y")
+
+
+def g():
+    return go()
+'''}
+
+    def test_a_builtin_is_not_a_method(self):
+        write(self.root, self.CLICKY)
+        self.p.update()
+        for name in ("LazyFile.open", "LazyFile.next", "Cycler.next"):
+            n = self.g.one(name)
+            self.assertEqual(self.names(self.g.callers(n, sure=False)), [], name)
+            self.assertEqual([r[0] for r in self.g.loose(n)], [], name)
+            self.assertEqual(self.g.affected(n, sure=False), [], name)
+
+    def test_a_builtins_name_is_the_projects_where_the_file_says_so(self):
+        write(self.root, self.CLICKY)
+        self.p.update()
+        self.assertEqual(sorted(self.names(self.g.callers(self.g.one("cl/own.py:open")))), ["f", "use"])
+        self.assertEqual(self.names(self.g.callers(self.g.one("cl/own.py:use"))), ["g"])
+
+    def test_inherited_methods(self):
+        write(self.root, self.CLICKY)
+        self.p.update()
+        fail = self.names(self.g.callers(self.g.one("ParamType.fail")))
+        for who in ("BoolParamType.convert", "Choice.fail", "Path.convert"):
+            self.assertIn(who, fail)
+        self.assertNotIn("Choice.convert", fail)               # it calls Choice's own fail
+        self.assertNotIn("Job.run", self.names(self.g.callers(self.g.one("ParamType.fail"), sure=False)))
+        self.assertEqual(self.names(self.g.callers(self.g.one("Job.fail"), sure=False)), ["Job.run"])
+        self.assertEqual(self.names(self.g.callers(self.g.one("ParamType.to_info_dict"))), ["Choice.to_info_dict"])
+        self.assertNotIn("Choice.to_info_dict", self.names(self.g.callers(self.g.one("Choice.to_info_dict"), sure=False)))
+        bases = [x[0].qual for x in self.g.callees(self.g.one("BoolParamType")) if "base" in x[1]]
+        self.assertEqual(bases, ["ParamType"])
+
+    def test_inherited_methods_called_without_a_receiver(self):
+        write(self.root, {"j/base/Base.java": "package base;\npublic class Base {\n  protected void save() {}\n  protected void save(int n) {}\n}\n",
+                          "j/app/Form.java": "package app;\nimport base.Base;\npublic class Form extends Base {\n  void send() { save(); }\n}\n",
+                          "j/app/Disk.java": "package app;\npublic class Disk {\n  void save() {}\n  void flush() { save(); }\n}\n"})
+        self.p.update()
+        got = self.p.db.execute("SELECT s.qual, d.qual FROM links l JOIN defs s ON s.id=l.src JOIN defs d ON d.id=l.dst WHERE d.name='save' AND l.level=2").fetchall()
+        self.assertEqual(sorted(set(got)), [("Disk.flush", "Disk.save"), ("Form.send", "Base.save")])
+
+    def test_a_likely_use_is_never_called_no_use(self):
+        n = self.g.one("with_tax")
+        self.p.db.execute("UPDATE links SET level=1 WHERE dst=?", (n.id,))
+        self.assertEqual(self.names(self.g.callers(n)), [])
+        for cmd in ("callers", "affected", "explain"):
+            code, out, _ = run(cmd, "with_tax")
+            self.assertNotIn("is seen to use", out, cmd)
+            self.assertIn("likely to use it too (1 place): shop/cart.py", out, cmd)
+        code, out, _ = run("callers", "with_tax", "--likely")
+        self.assertIn("Cart.total  (likely)", out)
+        self.assertNotIn("likely to use it too", out)
+
+    def test_names_seen_only_where_they_are(self):
+        write(self.root, {"z.py": "class A:\n    def wrap(f):\n        return f\n\n    @wrap\n    def b(self):\n        def inner():\n            return 1\n        return inner()\n\n"
+                                  "    def c(self):\n        return wrap(inner)\n",
+                          "z.rs": "mod foo { pub fn bar() {} }\nuse crate::foo::bar;\nfn main_one() { bar(); }\n",
+                          "z.go": "package a\n\ntype T struct{}\n\nfunc (t T) copy() int { return 1 }\n\nfunc x() { copy(nil, nil) }\n"})
+        self.p.update()
+        self.assertNotIn("A.c", self.names(self.g.callers(self.g.one("A.wrap"), sure=False)))
+        self.assertIn("A", self.names(self.g.callers(self.g.one("A.wrap"), sure=False)))
+        self.assertEqual(self.names(self.g.callers(self.g.one("A.b.inner"))), ["A.b"])
+        self.assertIn("main_one", self.names(self.g.callers(self.g.one("foo.bar"), sure=False)))
+        self.assertEqual(self.names(self.g.callers(self.g.one("T.copy"), sure=False)), [])
+
     def test_affected_and_tests(self):
         got = [x.qual for _, x, *_ in self.g.affected(self.g.one("round_up"))]
         for name in ("with_tax", "Cart.total", "checkout"):
@@ -287,6 +433,35 @@ class Keeping(Shop):
                 lines = (SHOP.get(path) or "def go():\n    return with_tax(3)\n\n\ndef with_tax(x):\n    return x\n").split("\n")
                 del lines[rnd.randrange(len(lines))]
                 write(self.root, {path: "\n".join(lines)})
+            self.p.update()
+            self.same_as_new()
+
+    def test_an_update_follows_what_classes_inherit(self):
+        a = "class A:\n    def hit(self):\n        return 1\n\n\nclass B:\n    def hit(self):\n        return 2\n"
+        mid = "from lib.a import A, B\n\n\nclass M(A):\n    pass\n"
+        use = "from lib.mid import M\n\n\nclass U(M):\n    def go(self):\n        return self.hit()\n\n\ndef f(m: M):\n    return m.hit()\n"
+        both = {"lib/__init__.py": "", "lib/a.py": a, "lib/mid.py": mid, "lib/use.py": use}
+        steps = [both,
+                 {"lib/mid.py": mid.replace("M(A)", "M(B)")},
+                 {"lib/mid.py": mid.replace("M(A)", "M(A, B)")},
+                 {"lib/mid.py": mid.replace("import A, B", "import A as X, B").replace("M(A)", "M(X)")},
+                 {"lib/mid.py": mid.replace("import A, B", "import B as X").replace("M(A)", "M(X)")},
+                 {"lib/mid.py": "from other import A\n\n\nclass M(A):\n    pass\n"},
+                 {"other.py": "from lib.a import A\n"},
+                 {"other/__init__.py": ""},
+                 {"lib/mid.py": mid},
+                 {"lib/__init__.py": "from .mid import *\n"},
+                 {"lib/use.py": use.replace("from lib.mid import M", "from lib import M")},
+                 {"lib/a.py": a.replace("class B:", "class B(A):")},
+                 {"lib/a.py": a.replace("def hit(self):\n        return 1", "def miss(self):\n        return 1")}]
+        for k, s in enumerate(steps):
+            if k == 7:
+                os.remove(os.path.join(self.root, "other.py"))
+            write(self.root, s)
+            self.p.update()
+            self.same_as_new()
+        for path in ("lib/a.py", "lib/mid.py", "lib/__init__.py"):
+            os.remove(os.path.join(self.root, path))
             self.p.update()
             self.same_as_new()
 

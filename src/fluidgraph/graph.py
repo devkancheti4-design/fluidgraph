@@ -189,6 +189,10 @@ class Graph:
         rows = [(nodes[i], sorted(g[0]), sorted(g[1]), g[2]) for i, g in got.items() if i in nodes]
         return sorted(rows, key=lambda r: (r[0].test, r[0].path, r[0].line))
 
+    def likely(self, n):
+        """the callers whose link is only likely, as callers() gives them"""
+        return [x for x in self.callers(n, False) if x[3] < 2]
+
     def loose(self, n):
         """calls of the same name whose receiver the text does not tell: [(path, line, test)]; they may or may not mean n"""
         if n.id < 0 or n.kind == "const":

@@ -329,6 +329,7 @@ def do_callers(args, which="callers"):
     def show(n):
         rows = getattr(g, which)(n, not args.likely)
         if which == "callees":
+            rows = rows or g.callees(n, False)
             rows_out = [f"{say.place(x[0])}  {x[0].qual}" + ("" if x[3] == 2 else "  (likely)") for x in rows]
             put(args, say.cap(rows_out, 0 if args.all else 60) or [f"{n.qual} uses nothing in this project"], [as_dict(x[0]) for x in rows])
             return
@@ -336,10 +337,9 @@ def do_callers(args, which="callers"):
         out = say.grouped(real, 0 if args.all else 60)
         if test:
             out += say.grouped(test, 0) if args.all else [f"and {len(test)} tests in {len({x[0].path for x in test})} files"]
-        out = out or [f"nothing in this project is seen to use {n.qual}"]
-        maybe = say.loose(g, n, 0 if args.all else 8)
-        put(args, out + ([maybe] if maybe else []),
-            [dict(as_dict(x[0]), at=x[2], how=x[1], sure=x[3] == 2) for x in rows])
+        maybe = say.unsure(g, n, 0 if args.all else 8)
+        put(args, (out or [say.nothing(g, n)]) + (maybe[1:] if args.likely and g.likely(n) else maybe),
+            [dict(as_dict(x[0]), at=x[2], how=x[1], sure=x[3] == 2) for x in g.callers(n, False)])
     return several(args, g, show)
 
 
@@ -372,8 +372,8 @@ def do_affected(args):
 
     def show(n):
         rows = g.affected(n, args.depth, not args.likely)
-        maybe = say.loose(g, n, 0 if args.all else 6)
-        put(args, (say.affected(n, rows, 0 if args.all else 50) if rows else [f"nothing in this project is seen to use {n.qual}"]) + ([maybe] if maybe else []),
+        maybe = say.unsure(g, n, 0 if args.all else 6)
+        put(args, (say.affected(n, rows, 0 if args.all else 50) if rows else [say.nothing(g, n)]) + (maybe[1:] if args.likely and g.likely(n) else maybe),
             [dict(as_dict(x), distance=d, why=why, at=ln) for d, x, why, ln, _ in rows])
     return several(args, g, show)
 

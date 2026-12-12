@@ -61,6 +61,25 @@ def loose(g, n, most=8):
             + (f", … {len(at) - most} more" if most and len(at) > most else ""))
 
 
+def likely(g, n, most=8):
+    """one line on the uses that are likely but not certain; empty when there are none"""
+    rows = g.likely(n)
+    if not rows:
+        return ""
+    at = [f"{x.path}:{lines[0]} {'(top level)' if x.id < 0 else x.qual}" for x, _, lines, _ in rows]
+    return f"likely to use it too ({many(len(at), 'place')}): " + ", ".join(at[:most] if most else at) + (f", … {len(at) - most} more" if most and len(at) > most else "")
+
+
+def unsure(g, n, most=8):
+    """the uses the source text does not settle: the likely ones, then the open ones"""
+    return [x for x in (likely(g, n, most), loose(g, n, most)) if x]
+
+
+def nothing(g, n):
+    """what to say when no use is certain"""
+    return f"nothing in this project is certain to use {n.qual}" if unsure(g, n) else f"nothing in this project is seen to use {n.qual}"
+
+
 def explain(g, n, limit=12):
     out = [line(n)]
     if n.doc:
@@ -84,9 +103,7 @@ def explain(g, n, limit=12):
     real, test = [x for x in into if not x[0].test], [x for x in into if x[0].test]
     out.append(f"  used in {len(real)} place{'s' * (len(real) != 1)}" + (f" and {len(test)} test{'s' * (len(test) != 1)}" if test else ""))
     out += ["    " + x for x in grouped(real, limit)]
-    maybe = loose(g, n, 4)
-    if maybe:
-        out.append("  " + maybe)
+    out += ["  " + x for x in unsure(g, n, 4)]
     calls = [x for x in g.callees(n) if x[1] != ["base"]]
     if calls:
         out.append(f"  uses {len(calls)}")

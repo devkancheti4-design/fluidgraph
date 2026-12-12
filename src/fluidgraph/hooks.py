@@ -192,7 +192,7 @@ def pointer(g, n, shown):
     out = f"{n.path}:{n.start}-{n.stop} {n.qual}"
     if uses:
         out += "; used by " + ", ".join(uses) + (f" and {more} more" if more else "")
-    elif tests and not rows and not g.loose(n):
+    elif tests and not rows and not g.loose(n) and not g.likely(n):
         out += f"; used only by tests ({tests})"
     return out
 

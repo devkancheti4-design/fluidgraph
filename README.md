@@ -84,8 +84,8 @@ not used in making the rules (26,592 call sites):
 
 | joblib and SciPy | FluidGraph | Matching by name alone |
 |---|---|---|
-| Links that were right | 95.8% | 22.2% |
-| Real calls found | 72.3% | 84.9% |
+| Links that were right | 95.4% | 22.2% |
+| Real calls found | 73.1% | 84.9% |
 
 A codebase of 1,231 files and 318,408 lines builds in about 4 seconds on a laptop. A hook takes about 0.15 seconds.
 
