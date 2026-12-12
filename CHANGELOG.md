@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.4 (on GitHub, not yet on PyPI)
+## 1.0.4 (12 December 2026)
 
 - `tests` finds more of the tests that really run a definition: it also follows calls whose object is chosen at run
   time, pytest fixtures a test takes by name, and tests whose text names the definition.
