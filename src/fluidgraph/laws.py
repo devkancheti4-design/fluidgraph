@@ -1,4 +1,4 @@
-"""laws.py - the four laws FluidGraph runs on
+"""laws.py - the five laws FluidGraph runs on
 
 Each law is an exact integer program over one 8-bit word: 256 situations, 256 answers, written out here as a table. A law
 was authored by program synthesis from measurements, proven against every one of them, and is fixed from then on: no model,
@@ -7,7 +7,8 @@ no chance, the same answer on every machine. How each word is built is said wher
   LINK   which definition a call means                      resolve.Resolver.word    2 sure, 1 likely, else no link
   BOLT   whether a search result deserves a pointer line    hooks.bolt_word          1 speak, else silent
   REL    how well a piece of code fits a question           ask.Eyes.see             its level, higher is better
-  CTRL   whether the code itself answers the question       ask.ctrl_word            1 it does, else hand over the pieces"""
+  CTRL   whether the code itself answers the question       ask.ctrl_word            1 it does, else hand over the pieces
+  TESTS  whether a test found really runs a definition      reach.Reach.tests        2 sure, 1 maybe, else leave out"""
 
 import hashlib
 
@@ -87,11 +88,31 @@ CTRL = [
      1,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,
 ]
 
+TESTS = [
+     0,  1,  0,  1,  1,  2,  1,  2,  1,  1,  0,  0,  1,  1,  0,  0,
+     1,  1,  1,  1,  2,  2,  1,  2,  1,  1,  2,  1,  0,  0,  1,  1,
+     2,  1,  2,  1,  2,  2,  2,  2,  1,  1,  0,  0,  1,  1,  0,  0,
+     3,  1,  2,  1,  3,  2,  3,  2,  1,  1,  2,  2,  1,  1,  2,  1,
+     3,  1,  3,  1,  4,  2,  4,  2,  1,  0,  0,  1,  1,  0,  0,  0,
+     4,  1,  4,  1,  5,  2,  6,  2,  0,  0,  1,  2,  1,  1,  2,  2,
+     5,  1,  5,  1,  7,  2,  7,  2,  1,  0,  0,  1,  1,  0,  0,  0,
+     6,  1,  7,  1,  8,  2,  8,  2,  0,  0,  1,  1,  0,  0,  1,  2,
+     0,  1,  0,  1,  1,  2,  1,  2,  0,  0,  1,  1,  0,  0,  0,  0,
+     1,  1,  1,  1,  1,  2,  2,  2,  1,  1,  1,  0,  0,  0,  0,  0,
+     1,  1,  0,  1,  0,  2,  1,  2,  0,  0,  1,  1,  0,  0,  0,  0,
+     0,  1,  1,  1,  0,  2,  2,  2,  1,  1,  1,  1,  1,  1,  1,  0,
+    -1,  1,  1,  1,  0,  2,  2,  2,  0,  1,  1,  0,  0,  0,  0, -1,
+     0,  1,  2,  1,  0,  2,  3,  2,  0,  0,  0,  1,  1,  1,  1,  1,
+     0,  1,  1,  1, -1,  2,  2,  2,  0,  1,  1,  0,  0,  0,  0, -1,
+    -1,  1,  2,  1, -1,  2,  3,  2,  0,  0,  0,  0,  0,  0,  0,  1,
+]
+
 SHA256 = {
     "LINK": "6d06512159385f46f20aecbfd387613f4ec1c2f613678ee75aa7673486a6c4f0",
     "BOLT": "235ca68a2e259c2810887fbf4ae248e62433e619fddd554c37f3655c6902a581",
     "REL": "4d5259583e7c040068527a2b7f018c9c3def22cc1008810c020297d880523537",
     "CTRL": "d102e297a252eb03eebb6ee102439b59eda9ced54ecadc2cc9606479d244f4d3",
+    "TESTS": "4646e1fb8ac04e641ccaf54748ff2c81ef5353f742b0e9a3f70d64f7e758fcfa",
 }
 
 

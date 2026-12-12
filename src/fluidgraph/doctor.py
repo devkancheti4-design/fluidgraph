@@ -19,7 +19,7 @@ def run(args):
         print(("ok   " if ok else "BAD  ") + text + (f"\n     {fix}" if not ok and fix else ""))
     say(True, f"fluidgraph {__version__}, Python {platform.python_version()}, SQLite {sqlite3.sqlite_version}, {platform.system()}")
     off = laws.intact()
-    say(not off, "the four laws are the proven ones" if not off else f"the laws {', '.join(off)} were changed", "install FluidGraph again")
+    say(not off, "the five laws are the proven ones" if not off else f"the laws {', '.join(off)} were changed", "install FluidGraph again")
     exe = shutil.which("fluidgraph")
     say(bool(exe), f"the command is {exe}" if exe else "the command `fluidgraph` is not on your PATH",
         f"assistants will start it as `{sys.executable} -m fluidgraph` instead; `uv tool install` or `pipx install` puts it on the PATH")

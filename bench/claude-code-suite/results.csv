@@ -1,0 +1,133 @@
+test,id,kind,target,arm,f1,precision,recall,claims,right,key_items,found,cost_usd,billed_tokens,seconds,turns,used_its_tool
+suite,C01,who calls,sklearn/_loss/loss.py::HalfPoissonLoss.constant_to_optimal_zero,fluid,0.5,0.5,0.5,2,1,2,1,0.085,52489,15.5,9,1
+suite,C01,who calls,sklearn/_loss/loss.py::HalfPoissonLoss.constant_to_optimal_zero,graphify,0.5,0.5,0.5,2,1,2,1,0.0806,84046,12.9,6,2
+suite,C01,who calls,sklearn/_loss/loss.py::HalfPoissonLoss.constant_to_optimal_zero,plain,0.5,0.5,0.5,2,1,2,1,0.074,80263,13.7,7,-
+suite,C02,who calls,sklearn/model_selection/_validation.py::_warn_or_raise_about_fit_failures,fluid,1.0,1.0,1.0,3,3,3,3,0.0568,63226,8.2,5,0
+suite,C02,who calls,sklearn/model_selection/_validation.py::_warn_or_raise_about_fit_failures,graphify,1.0,1.0,1.0,3,3,3,3,0.0528,45937,8.6,3,1
+suite,C02,who calls,sklearn/model_selection/_validation.py::_warn_or_raise_about_fit_failures,plain,1.0,1.0,1.0,3,3,3,3,0.0532,57673,9.0,5,-
+suite,C03,who calls,sklearn/svm/_base.py::BaseLibSVM._validate_for_predict,fluid,1.0,1.0,1.0,3,3,3,3,0.0431,30213,6.1,3,1
+suite,C03,who calls,sklearn/svm/_base.py::BaseLibSVM._validate_for_predict,graphify,1.0,1.0,1.0,3,3,3,3,0.0552,61812,9.5,4,1
+suite,C03,who calls,sklearn/svm/_base.py::BaseLibSVM._validate_for_predict,plain,1.0,1.0,1.0,3,3,3,3,0.0504,57097,9.4,4,-
+suite,C04,who calls,sklearn/metrics/cluster/_supervised.py::v_measure_score,fluid,0.24,0.3,0.2,10,3,15,3,0.106,92557,20.9,11,1
+suite,C04,who calls,sklearn/metrics/cluster/_supervised.py::v_measure_score,graphify,0.24,0.3,0.2,10,3,15,3,0.0672,48582,11.7,3,1
+suite,C04,who calls,sklearn/metrics/cluster/_supervised.py::v_measure_score,plain,0.24,0.3,0.2,10,3,15,3,0.1024,107971,18.9,11,-
+suite,C05,who calls,sklearn/utils/_mocking.py::CheckingClassifier._check_X_y,fluid,0.8889,0.8,1.0,5,4,4,4,0.0448,30942,6.1,3,1
+suite,C05,who calls,sklearn/utils/_mocking.py::CheckingClassifier._check_X_y,graphify,0.8889,0.8,1.0,5,4,4,4,0.0568,62040,10.5,4,2
+suite,C05,who calls,sklearn/utils/_mocking.py::CheckingClassifier._check_X_y,plain,0.8889,0.8,1.0,5,4,4,4,0.0457,43391,7.2,3,-
+suite,C06,who calls,sklearn/utils/_plotting.py::_BinaryClassifierCurveDisplayMixin._validate_and_get_response_values,fluid,0.8889,0.8,1.0,5,4,4,4,0.0469,30687,6.4,3,1
+suite,C06,who calls,sklearn/utils/_plotting.py::_BinaryClassifierCurveDisplayMixin._validate_and_get_response_values,graphify,0.8889,0.8,1.0,5,4,4,4,0.0615,78832,11.3,5,1
+suite,C06,who calls,sklearn/utils/_plotting.py::_BinaryClassifierCurveDisplayMixin._validate_and_get_response_values,plain,0.2222,0.2,0.25,5,1,4,1,0.0654,59966,13.6,8,-
+suite,C07,who calls,sklearn/svm/_classes.py::OneClassSVM.decision_function,fluid,0.5714,0.4,1.0,5,2,2,2,0.1405,156228,24.3,11,2
+suite,C07,who calls,sklearn/svm/_classes.py::OneClassSVM.decision_function,graphify,0.5,0.3333,1.0,6,2,2,2,0.1482,168625,30.9,14,2
+suite,C07,who calls,sklearn/svm/_classes.py::OneClassSVM.decision_function,plain,0.5,0.3333,1.0,6,2,2,2,0.1581,185275,28.7,16,-
+suite,C08,who calls,sklearn/model_selection/_search.py::BaseSearchCV.predict_proba,fluid,0.5,1.0,0.3333,2,2,6,2,0.1405,174743,27.5,14,2
+suite,C08,who calls,sklearn/model_selection/_search.py::BaseSearchCV.predict_proba,graphify,0.5,1.0,0.3333,2,2,6,2,0.1527,164870,27.1,12,2
+suite,C08,who calls,sklearn/model_selection/_search.py::BaseSearchCV.predict_proba,plain,0.5,1.0,0.3333,2,2,6,2,0.2533,358922,55.0,34,-
+suite,E01,what it calls,sklearn/model_selection/_split.py::train_test_split,fluid,0.8819,0.875,0.8889,8,7,9,8,0.0697,71168,11.8,4,0
+suite,E01,what it calls,sklearn/model_selection/_split.py::train_test_split,graphify,0.8819,0.875,0.8889,8,7,9,8,0.067,52603,10.4,4,2
+suite,E01,what it calls,sklearn/model_selection/_split.py::train_test_split,plain,0.8421,0.8,0.8889,10,8,9,8,0.0834,86870,16.2,6,-
+suite,E02,what it calls,sklearn/metrics/_classification.py::hinge_loss,fluid,1.0,1.0,1.0,8,8,8,8,0.074,103964,15.1,6,0
+suite,E02,what it calls,sklearn/metrics/_classification.py::hinge_loss,graphify,1.0,1.0,1.0,8,8,8,8,0.0652,51526,10.1,3,1
+suite,E02,what it calls,sklearn/metrics/_classification.py::hinge_loss,plain,1.0,1.0,1.0,8,8,8,8,0.0816,103254,17.4,7,-
+suite,E03,what it calls,sklearn/feature_extraction/text.py::CountVectorizer.transform,fluid,1.0,1.0,1.0,2,2,2,2,0.0489,46914,7.0,3,0
+suite,E03,what it calls,sklearn/feature_extraction/text.py::CountVectorizer.transform,graphify,0.5,0.5,0.5,2,1,2,1,0.046,30706,6.1,2,1
+suite,E03,what it calls,sklearn/feature_extraction/text.py::CountVectorizer.transform,plain,1.0,1.0,1.0,2,2,2,2,0.0465,43459,6.3,3,-
+suite,E04,what it calls,sklearn/base.py::OutlierMixin.fit_predict,fluid,0.5714,1.0,0.4,2,2,5,2,0.0662,81113,13.8,6,0
+suite,E04,what it calls,sklearn/base.py::OutlierMixin.fit_predict,graphify,0.75,1.0,0.6,3,3,5,3,0.0662,66194,11.5,4,1
+suite,E04,what it calls,sklearn/base.py::OutlierMixin.fit_predict,plain,0.75,1.0,0.6,3,3,5,3,0.0788,96143,16.5,9,-
+suite,E05,what it calls,sklearn/model_selection/_search.py::BaseSearchCV._format_results,fluid,0.8571,1.0,0.75,3,3,4,3,0.0562,49122,9.2,3,0
+suite,E05,what it calls,sklearn/model_selection/_search.py::BaseSearchCV._format_results,graphify,0.8571,1.0,0.75,3,3,4,3,0.0569,49213,9.1,3,2
+suite,E05,what it calls,sklearn/model_selection/_search.py::BaseSearchCV._format_results,plain,0.75,0.75,0.75,4,3,4,3,0.0679,66074,12.0,4,-
+suite,E06,what it calls,sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._get_curve_scorer,fluid,0.6667,0.6667,0.6667,3,2,3,2,0.056,62307,9.5,4,0
+suite,E06,what it calls,sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._get_curve_scorer,graphify,1.0,1.0,1.0,3,3,3,3,0.0528,46801,7.6,3,1
+suite,E06,what it calls,sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._get_curve_scorer,plain,1.0,1.0,1.0,3,3,3,3,0.0578,73321,11.4,5,-
+suite,E07,what it calls,sklearn/metrics/_classification.py::zero_one_loss,fluid,1.0,1.0,1.0,3,3,3,3,0.0611,66080,9.6,5,0
+suite,E07,what it calls,sklearn/metrics/_classification.py::zero_one_loss,graphify,1.0,1.0,1.0,3,3,3,3,0.0538,47653,7.7,3,1
+suite,E07,what it calls,sklearn/metrics/_classification.py::zero_one_loss,plain,1.0,1.0,1.0,3,3,3,3,0.0562,60796,9.2,4,-
+suite,E08,what it calls,sklearn/metrics/pairwise.py::sigmoid_kernel,fluid,1.0,1.0,1.0,4,4,4,4,0.0543,47862,9.2,4,0
+suite,E08,what it calls,sklearn/metrics/pairwise.py::sigmoid_kernel,graphify,1.0,1.0,1.0,4,4,4,4,0.0544,47983,9.0,3,2
+suite,E08,what it calls,sklearn/metrics/pairwise.py::sigmoid_kernel,plain,1.0,1.0,1.0,4,4,4,4,0.0586,60590,10.7,5,-
+suite,R01,what reaches it,sklearn/pipeline.py::Pipeline._validate_steps,fluid,0.5333,1.0,0.3636,4,4,11,4,0.1066,73614,13.7,5,3
+suite,R01,what reaches it,sklearn/pipeline.py::Pipeline._validate_steps,graphify,0.5333,1.0,0.3636,4,4,11,4,0.0775,84580,15.2,5,2
+suite,R01,what reaches it,sklearn/pipeline.py::Pipeline._validate_steps,plain,0.5,0.8,0.3636,5,4,11,4,0.1072,154870,21.9,9,-
+suite,R02,what reaches it,sklearn/utils/_user_interface.py::_message_with_time,fluid,0.4706,0.4706,0.4706,17,8,17,8,0.0702,62294,17.1,4,3
+suite,R02,what reaches it,sklearn/utils/_user_interface.py::_message_with_time,graphify,0.4242,0.4375,0.4118,16,7,17,7,0.1246,132377,30.2,11,4
+suite,R02,what reaches it,sklearn/utils/_user_interface.py::_message_with_time,plain,0.4828,0.5833,0.4118,12,7,17,7,0.1315,160235,39.7,14,-
+suite,R03,what reaches it,sklearn/utils/_repr_html/estimator.py::_write_label_html,fluid,0.6667,1.0,0.5,2,2,4,2,0.0693,96108,15.0,6,2
+suite,R03,what reaches it,sklearn/utils/_repr_html/estimator.py::_write_label_html,graphify,1.0,1.0,1.0,4,4,4,4,0.0809,102964,16.0,6,1
+suite,R03,what reaches it,sklearn/utils/_repr_html/estimator.py::_write_label_html,plain,1.0,1.0,1.0,4,4,4,4,0.0811,102544,15.1,6,-
+suite,R04,what reaches it,sklearn/_loss/link.py::Interval.includes,fluid,0.6667,0.6667,0.6667,6,4,6,4,0.0775,101868,18.1,6,2
+suite,R04,what reaches it,sklearn/_loss/link.py::Interval.includes,graphify,0.6667,0.6667,0.6667,6,4,6,4,0.1106,178873,31.5,12,2
+suite,R04,what reaches it,sklearn/_loss/link.py::Interval.includes,plain,0.6667,0.6667,0.6667,6,4,6,4,0.1572,205864,29.3,12,-
+suite,R05,what reaches it,sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::HistGradientBoostingClassifier.predict,fluid,0.0,0.0,0.0,0,0,13,0,0.0937,122686,19.2,9,1
+suite,R05,what reaches it,sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::HistGradientBoostingClassifier.predict,graphify,0.0,0.0,0.0,0,0,13,0,0.0634,63464,12.5,4,1
+suite,R05,what reaches it,sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::HistGradientBoostingClassifier.predict,plain,0.0,0.0,0.0,0,0,13,0,0.0632,60557,12.9,5,-
+suite,R06,what reaches it,sklearn/externals/array_api_compat/common/_aliases.py::sort,fluid,0.0,0.0,0.0,0,0,11,0,0.0734,83181,15.5,6,1
+suite,R06,what reaches it,sklearn/externals/array_api_compat/common/_aliases.py::sort,graphify,0.0,0.0,0.0,0,0,11,0,0.081,114171,19.7,7,3
+suite,R06,what reaches it,sklearn/externals/array_api_compat/common/_aliases.py::sort,plain,0.0,0.0,0.0,0,0,11,0,0.0554,58788,11.6,4,-
+suite,R07,what reaches it,sklearn/base.py::ClassifierMixin.score,fluid,0.4301,0.8,0.2941,5,4,17,5,0.0596,63292,12.3,5,3
+suite,R07,what reaches it,sklearn/base.py::ClassifierMixin.score,graphify,0.4301,0.8,0.2941,5,4,17,5,0.1515,205826,37.6,13,5
+suite,R07,what reaches it,sklearn/base.py::ClassifierMixin.score,plain,0.4301,0.8,0.2941,5,4,17,5,0.1055,92434,22.2,6,-
+suite,R08,what reaches it,sklearn/compose/_column_transformer.py::ColumnTransformer.fit_transform,fluid,0.0,0.0,0.0,13,0,12,0,0.0672,63089,14.8,5,4
+suite,R08,what reaches it,sklearn/compose/_column_transformer.py::ColumnTransformer.fit_transform,graphify,0.0,0.0,0.0,13,0,12,0,0.1065,116109,25.1,6,2
+suite,R08,what reaches it,sklearn/compose/_column_transformer.py::ColumnTransformer.fit_transform,plain,0.0,0.0,0.0,12,0,12,0,0.115,125950,26.8,8,-
+suite,T01,which tests,sklearn/feature_selection/_univariate_selection.py::SelectKBest.__init__,fluid,1.0,1.0,1.0,5,5,5,5,0.2269,271429,44.6,19,1
+suite,T01,which tests,sklearn/feature_selection/_univariate_selection.py::SelectKBest.__init__,graphify,1.0,1.0,1.0,5,5,5,5,0.1292,114637,29.6,6,0
+suite,T01,which tests,sklearn/feature_selection/_univariate_selection.py::SelectKBest.__init__,plain,1.0,1.0,1.0,5,5,5,5,0.2566,371319,50.8,23,-
+suite,T02,which tests,sklearn/linear_model/_coordinate_descent.py::MultiTaskElasticNetCV.__init__,fluid,1.0,1.0,1.0,12,12,12,12,0.1699,182157,34.7,14,1
+suite,T02,which tests,sklearn/linear_model/_coordinate_descent.py::MultiTaskElasticNetCV.__init__,graphify,1.0,1.0,1.0,12,12,12,12,0.2758,404386,51.0,22,2
+suite,T02,which tests,sklearn/linear_model/_coordinate_descent.py::MultiTaskElasticNetCV.__init__,plain,1.0,1.0,1.0,12,12,12,12,0.2191,179188,37.5,14,-
+suite,T03,which tests,sklearn/utils/_testing.py::create_memmap_backed_data,fluid,0.6667,0.5,1.0,12,6,6,6,0.1733,203149,37.2,18,2
+suite,T03,which tests,sklearn/utils/_testing.py::create_memmap_backed_data,graphify,0.6667,1.0,0.5,3,3,6,3,0.1526,202809,38.1,15,3
+suite,T03,which tests,sklearn/utils/_testing.py::create_memmap_backed_data,plain,0.6667,0.5,1.0,12,6,6,6,0.4202,786696,91.4,40,-
+suite,T04,which tests,sklearn/model_selection/_split.py::RepeatedKFold.__init__,fluid,0.7143,0.5556,1.0,9,5,5,5,0.1011,108709,20.1,10,1
+suite,T04,which tests,sklearn/model_selection/_split.py::RepeatedKFold.__init__,graphify,0.7143,0.5556,1.0,9,5,5,5,0.1004,118707,24.3,9,1
+suite,T04,which tests,sklearn/model_selection/_split.py::RepeatedKFold.__init__,plain,0.7143,0.5556,1.0,9,5,5,5,0.1003,113012,23.1,10,-
+suite,T05,which tests,sklearn/tree/_export.py::_BaseTreeExporter.node_to_str,fluid,1.0,1.0,1.0,7,7,7,7,0.1095,120296,21.8,10,2
+suite,T05,which tests,sklearn/tree/_export.py::_BaseTreeExporter.node_to_str,graphify,1.0,1.0,1.0,7,7,7,7,0.1085,138090,21.8,8,1
+suite,T05,which tests,sklearn/tree/_export.py::_BaseTreeExporter.node_to_str,plain,1.0,1.0,1.0,7,7,7,7,0.1068,114056,20.6,10,-
+suite,T06,which tests,sklearn/preprocessing/_data.py::StandardScaler.inverse_transform,fluid,0.7692,1.0,0.625,10,10,16,10,0.1889,183557,31.3,15,2
+suite,T06,which tests,sklearn/preprocessing/_data.py::StandardScaler.inverse_transform,graphify,0.9697,0.9412,1.0,17,16,16,16,0.5143,934689,95.3,36,3
+suite,T06,which tests,sklearn/preprocessing/_data.py::StandardScaler.inverse_transform,plain,0.9697,0.9412,1.0,17,16,16,16,0.2495,390799,48.0,21,-
+suite,T07,which tests,sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.from_estimator,fluid,1.0,1.0,1.0,8,8,8,8,0.0912,93635,17.6,8,1
+suite,T07,which tests,sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.from_estimator,graphify,1.0,1.0,1.0,8,8,8,8,0.11,109551,17.5,7,2
+suite,T07,which tests,sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.from_estimator,plain,1.0,1.0,1.0,8,8,8,8,0.097,86293,16.5,6,-
+suite,T08,which tests,sklearn/metrics/_ranking.py::_tie_averaged_dcg,fluid,1.0,1.0,1.0,9,9,9,9,0.2468,290077,45.3,23,3
+suite,T08,which tests,sklearn/metrics/_ranking.py::_tie_averaged_dcg,graphify,1.0,1.0,1.0,9,9,9,9,0.3101,534734,66.0,25,1
+suite,T08,which tests,sklearn/metrics/_ranking.py::_tie_averaged_dcg,plain,1.0,1.0,1.0,9,9,9,9,0.2848,484614,54.0,18,-
+reach,R01,what reaches it,sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_next_unindented_line.is_unindented,fluid,0.6667,1.0,0.5,3,3,6,3,0.0684,66754,14.5,5,1
+reach,R01,what reaches it,sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_next_unindented_line.is_unindented,graphify,0.4444,0.6667,0.3333,3,2,6,2,0.0649,79564,14.3,5,1
+reach,R01,what reaches it,sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_next_unindented_line.is_unindented,plain,0.4444,0.6667,0.3333,3,2,6,2,0.0733,63909,16.2,7,-
+reach,R02,what reaches it,sklearn/linear_model/_ridge.py::_solve_cholesky,fluid,0.8333,0.8333,0.8333,6,5,6,5,0.0629,62510,12.9,6,3
+reach,R02,what reaches it,sklearn/linear_model/_ridge.py::_solve_cholesky,graphify,0.8333,0.8333,0.8333,6,5,6,5,0.0853,104324,18.7,7,0
+reach,R02,what reaches it,sklearn/linear_model/_ridge.py::_solve_cholesky,plain,0.8333,0.8333,0.8333,6,5,6,5,0.1016,124403,22.0,11,-
+reach,R03,what reaches it,sklearn/preprocessing/_label.py::_inverse_binarize_multiclass,fluid,0.4,0.375,0.4286,8,3,7,3,0.082,115917,20.9,8,3
+reach,R03,what reaches it,sklearn/preprocessing/_label.py::_inverse_binarize_multiclass,graphify,0.4286,0.4286,0.4286,7,3,7,3,0.1222,144924,35.4,12,1
+reach,R03,what reaches it,sklearn/preprocessing/_label.py::_inverse_binarize_multiclass,plain,0.4286,0.4286,0.4286,7,3,7,3,0.124,133949,27.1,10,-
+reach,R04,what reaches it,sklearn/model_selection/_split.py::_pprint,fluid,1.0,1.0,1.0,4,4,4,4,0.0586,78907,10.7,6,1
+reach,R04,what reaches it,sklearn/model_selection/_split.py::_pprint,graphify,1.0,1.0,1.0,4,4,4,4,0.0662,80137,13.9,5,0
+reach,R04,what reaches it,sklearn/model_selection/_split.py::_pprint,plain,1.0,1.0,1.0,4,4,4,4,0.0647,90040,14.5,7,-
+reach,R05,what reaches it,sklearn/linear_model/_coordinate_descent.py::_path_residuals,fluid,0.8571,1.0,0.75,5,5,8,6,0.0934,127502,21.0,8,2
+reach,R05,what reaches it,sklearn/linear_model/_coordinate_descent.py::_path_residuals,graphify,0.8571,1.0,0.75,5,5,8,6,0.0655,65236,13.5,4,1
+reach,R05,what reaches it,sklearn/linear_model/_coordinate_descent.py::_path_residuals,plain,0.8571,1.0,0.75,5,5,8,6,0.1094,128755,22.0,10,-
+reach,R06,what reaches it,sklearn/neural_network/_base.py::inplace_identity,fluid,0.6667,0.5,1.0,12,6,6,6,0.0992,142179,25.9,10,3
+reach,R06,what reaches it,sklearn/neural_network/_base.py::inplace_identity,graphify,0.6667,0.5,1.0,12,6,6,6,0.1021,140528,28.4,8,2
+reach,R06,what reaches it,sklearn/neural_network/_base.py::inplace_identity,plain,0.6667,0.5,1.0,12,6,6,6,0.0755,75596,18.6,6,-
+reach,R07,what reaches it,sklearn/preprocessing/_label.py::MultiLabelBinarizer._build_cache,fluid,0.4615,0.375,0.6,8,3,5,3,0.1089,157988,23.5,11,2
+reach,R07,what reaches it,sklearn/preprocessing/_label.py::MultiLabelBinarizer._build_cache,graphify,0.4615,0.375,0.6,8,3,5,3,0.1471,241215,30.5,13,3
+reach,R07,what reaches it,sklearn/preprocessing/_label.py::MultiLabelBinarizer._build_cache,plain,0.3333,0.2857,0.4,7,2,5,2,0.0771,111570,18.1,8,-
+reach,R08,what reaches it,sklearn/linear_model/_least_angle.py::LassoLarsIC._estimate_noise_variance,fluid,0.1818,1.0,0.1,1,1,10,1,0.0547,62671,8.5,4,2
+reach,R08,what reaches it,sklearn/linear_model/_least_angle.py::LassoLarsIC._estimate_noise_variance,graphify,0.1818,1.0,0.1,1,1,10,1,0.0602,62760,10.8,4,1
+reach,R08,what reaches it,sklearn/linear_model/_least_angle.py::LassoLarsIC._estimate_noise_variance,plain,0.1818,1.0,0.1,1,1,10,1,0.0532,59474,9.3,4,-
+reach,R09,what reaches it,sklearn/utils/_plotting.py::_validate_style_kwargs,fluid,0.9444,0.8947,1.0,19,17,17,17,0.1422,137708,33.2,7,2
+reach,R09,what reaches it,sklearn/utils/_plotting.py::_validate_style_kwargs,graphify,0.9444,0.8947,1.0,19,17,17,17,0.1248,137325,31.8,7,1
+reach,R09,what reaches it,sklearn/utils/_plotting.py::_validate_style_kwargs,plain,0.9444,0.8947,1.0,19,17,17,17,0.131,140554,32.7,11,-
+reach,R10,what reaches it,sklearn/linear_model/_base.py::_rescale_data,fluid,0.8846,0.9583,0.8214,24,23,28,23,0.0627,48613,11.1,3,2
+reach,R10,what reaches it,sklearn/linear_model/_base.py::_rescale_data,graphify,0.84,0.9545,0.75,22,21,28,21,0.1545,190642,40.0,10,2
+reach,R10,what reaches it,sklearn/linear_model/_base.py::_rescale_data,plain,0.8627,0.9565,0.7857,23,22,28,22,0.2028,175474,52.6,16,-
+reach,R11,what reaches it,sklearn/utils/fixes.py::_sparse_nan_min_max,fluid,0.7692,0.7143,0.8333,14,10,12,10,0.0672,79315,15.2,7,4
+reach,R11,what reaches it,sklearn/utils/fixes.py::_sparse_nan_min_max,graphify,0.8,0.7692,0.8333,13,10,12,10,0.091,102763,22.7,7,1
+reach,R11,what reaches it,sklearn/utils/fixes.py::_sparse_nan_min_max,plain,0.7692,0.7143,0.8333,14,10,12,10,0.1439,144159,36.1,17,-
+reach,R12,what reaches it,sklearn/feature_extraction/text.py::_check_stop_list,fluid,0.8571,0.75,1.0,4,3,3,3,0.0669,97755,15.6,7,2
+reach,R12,what reaches it,sklearn/feature_extraction/text.py::_check_stop_list,graphify,0.8571,0.75,1.0,4,3,3,3,0.0671,79802,14.3,5,1
+reach,R12,what reaches it,sklearn/feature_extraction/text.py::_check_stop_list,plain,0.8571,0.75,1.0,4,3,3,3,0.073,93043,16.0,8,-

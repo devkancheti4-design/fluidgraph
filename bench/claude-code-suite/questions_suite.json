@@ -1,0 +1,628 @@
+{
+ "seed": "suite:2026-12-12",
+ "questions": [
+  {
+   "id": "C01",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/_loss/loss.py::HalfPoissonLoss.constant_to_optimal_zero",
+   "file": "sklearn/_loss/loss.py",
+   "qual": "HalfPoissonLoss.constant_to_optimal_zero",
+   "line": 755,
+   "key": [
+    "sklearn/_loss/loss.py::HalfTweedieLoss.constant_to_optimal_zero",
+    "sklearn/linear_model/_glm/glm.py::_GeneralizedLinearRegressor.score"
+   ]
+  },
+  {
+   "id": "C02",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_validation.py::_warn_or_raise_about_fit_failures",
+   "file": "sklearn/model_selection/_validation.py",
+   "qual": "_warn_or_raise_about_fit_failures",
+   "line": 458,
+   "key": [
+    "sklearn/model_selection/_search.py::BaseSearchCV.fit.evaluate_candidates",
+    "sklearn/model_selection/_validation.py::cross_validate",
+    "sklearn/model_selection/_validation.py::learning_curve"
+   ]
+  },
+  {
+   "id": "R01",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/pipeline.py::Pipeline._validate_steps",
+   "file": "sklearn/pipeline.py",
+   "qual": "Pipeline._validate_steps",
+   "line": 290,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._fit",
+    "sklearn/model_selection/_classification_threshold.py::_fit_and_score_over_thresholds",
+    "sklearn/model_selection/_search.py::BaseSearchCV.fit",
+    "sklearn/model_selection/_validation.py::_fit_and_predict",
+    "sklearn/model_selection/_validation.py::_fit_and_score",
+    "sklearn/model_selection/_validation.py::_permutation_test_score",
+    "sklearn/pipeline.py::Pipeline._fit",
+    "sklearn/pipeline.py::Pipeline.fit",
+    "sklearn/pipeline.py::Pipeline.fit_predict",
+    "sklearn/pipeline.py::Pipeline.fit_transform"
+   ]
+  },
+  {
+   "id": "C03",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/svm/_base.py::BaseLibSVM._validate_for_predict",
+   "file": "sklearn/svm/_base.py",
+   "qual": "BaseLibSVM._validate_for_predict",
+   "line": 618,
+   "key": [
+    "sklearn/svm/_base.py::BaseLibSVM._decision_function",
+    "sklearn/svm/_base.py::BaseLibSVM.predict",
+    "sklearn/svm/_base.py::BaseSVC.predict_proba"
+   ]
+  },
+  {
+   "id": "E01",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_split.py::train_test_split",
+   "file": "sklearn/model_selection/_split.py",
+   "qual": "train_test_split",
+   "line": 2775,
+   "key": [
+    "sklearn/model_selection/_split.py::ShuffleSplit",
+    "sklearn/model_selection/_split.py::StratifiedShuffleSplit",
+    "sklearn/model_selection/_split.py::StratifiedShuffleSplit.split",
+    "sklearn/model_selection/_split.py::_UnsupportedGroupCVMixin.split",
+    "sklearn/model_selection/_split.py::_validate_shuffle_split",
+    "sklearn/utils/_array_api.py::get_namespace_and_device",
+    "sklearn/utils/_array_api.py::move_to",
+    "sklearn/utils/validation.py::_num_samples",
+    "sklearn/utils/validation.py::indexable"
+   ]
+  },
+  {
+   "id": "T01",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/feature_selection/_univariate_selection.py::SelectKBest.__init__",
+   "file": "sklearn/feature_selection/_univariate_selection.py",
+   "qual": "SelectKBest.__init__",
+   "line": 776,
+   "key": [
+    "sklearn/tests/test_pipeline.py::test_classes_property",
+    "sklearn/tests/test_pipeline.py::test_feature_union",
+    "sklearn/tests/test_pipeline.py::test_feature_union_weights",
+    "sklearn/tests/test_pipeline.py::test_pipeline_invalid_parameters",
+    "sklearn/tests/test_pipeline.py::test_pipeline_methods_anova"
+   ]
+  },
+  {
+   "id": "R02",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/_user_interface.py::_message_with_time",
+   "file": "sklearn/utils/_user_interface.py",
+   "qual": "_message_with_time",
+   "line": 8,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/compose/_column_transformer.py::ColumnTransformer._call_func_on_transformers",
+    "sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._fit",
+    "sklearn/model_selection/_classification_threshold.py::_fit_and_score_over_thresholds",
+    "sklearn/model_selection/_search.py::BaseSearchCV.fit",
+    "sklearn/model_selection/_validation.py::_fit_and_predict",
+    "sklearn/model_selection/_validation.py::_fit_and_score",
+    "sklearn/model_selection/_validation.py::_permutation_test_score",
+    "sklearn/pipeline.py::FeatureUnion._parallel_func.<genexpr>",
+    "sklearn/pipeline.py::Pipeline._fit",
+    "sklearn/pipeline.py::Pipeline.fit",
+    "sklearn/pipeline.py::Pipeline.fit_predict",
+    "sklearn/pipeline.py::Pipeline.fit_transform",
+    "sklearn/pipeline.py::_fit_one",
+    "sklearn/pipeline.py::_fit_transform_one",
+    "sklearn/utils/_user_interface.py::_print_elapsed_time",
+    "sklearn/utils/parallel.py::_FuncWrapper.__call__"
+   ]
+  },
+  {
+   "id": "C04",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/metrics/cluster/_supervised.py::v_measure_score",
+   "file": "sklearn/metrics/cluster/_supervised.py",
+   "qual": "v_measure_score",
+   "line": 726,
+   "key": [
+    "sklearn/metrics/_scorer.py::_Scorer._score",
+    "sklearn/metrics/cluster/tests/test_common.py::test_format_invariance",
+    "sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input",
+    "sklearn/metrics/cluster/tests/test_common.py::test_normalized_output",
+    "sklearn/metrics/cluster/tests/test_common.py::test_permute_labels",
+    "sklearn/metrics/cluster/tests/test_common.py::test_returned_value_consistency",
+    "sklearn/metrics/cluster/tests/test_common.py::test_single_sample",
+    "sklearn/metrics/cluster/tests/test_common.py::test_symmetry",
+    "sklearn/metrics/cluster/tests/test_supervised.py::test_beta_parameter",
+    "sklearn/metrics/cluster/tests/test_supervised.py::test_error_messages_on_wrong_input",
+    "sklearn/metrics/cluster/tests/test_supervised.py::test_exactly_zero_info_score",
+    "sklearn/metrics/cluster/tests/test_supervised.py::test_perfect_matches",
+    "sklearn/metrics/cluster/tests/test_supervised.py::test_v_measure_and_mutual_information",
+    "sklearn/metrics/tests/test_score_objects.py::test_supervised_cluster_scorers",
+    "sklearn/utils/_param_validation.py::validate_params.decorator.wrapper"
+   ]
+  },
+  {
+   "id": "C05",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/_mocking.py::CheckingClassifier._check_X_y",
+   "file": "sklearn/utils/_mocking.py",
+   "qual": "CheckingClassifier._check_X_y",
+   "line": 157,
+   "key": [
+    "sklearn/utils/_mocking.py::CheckingClassifier.fit",
+    "sklearn/utils/_mocking.py::CheckingClassifier.predict",
+    "sklearn/utils/_mocking.py::CheckingClassifier.predict_proba",
+    "sklearn/utils/_mocking.py::CheckingClassifier.score"
+   ]
+  },
+  {
+   "id": "C06",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/_plotting.py::_BinaryClassifierCurveDisplayMixin._validate_and_get_response_values",
+   "file": "sklearn/utils/_plotting.py",
+   "qual": "_BinaryClassifierCurveDisplayMixin._validate_and_get_response_values",
+   "line": 37,
+   "key": [
+    "sklearn/calibration.py::CalibrationDisplay.from_estimator",
+    "sklearn/metrics/_plot/det_curve.py::DetCurveDisplay.from_estimator",
+    "sklearn/metrics/_plot/precision_recall_curve.py::PrecisionRecallDisplay.from_estimator",
+    "sklearn/metrics/_plot/roc_curve.py::RocCurveDisplay.from_estimator"
+   ]
+  },
+  {
+   "id": "C07",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/svm/_classes.py::OneClassSVM.decision_function",
+   "file": "sklearn/svm/_classes.py",
+   "qual": "OneClassSVM.decision_function",
+   "line": 1747,
+   "key": [
+    "sklearn/linear_model/tests/test_sgd.py::test_ocsvm_vs_sgdocsvm",
+    "sklearn/linear_model/tests/test_sgd.py::test_sgd_oneclass_vs_linear_oneclass"
+   ]
+  },
+  {
+   "id": "C08",
+   "kind": "callers",
+   "ask": "C",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_search.py::BaseSearchCV.predict_proba",
+   "file": "sklearn/model_selection/_search.py",
+   "qual": "BaseSearchCV.predict_proba",
+   "line": 603,
+   "key": [
+    "sklearn/model_selection/_validation.py::_fit_and_predict",
+    "sklearn/model_selection/tests/test_search.py::compare_refit_methods_when_refit_with_acc",
+    "sklearn/model_selection/tests/test_search.py::test_grid_search",
+    "sklearn/model_selection/tests/test_search.py::test_search_cv_sample_weight_equivalence",
+    "sklearn/model_selection/tests/test_search.py::test_stochastic_gradient_loss_param",
+    "sklearn/model_selection/tests/test_validation.py::check_cross_val_predict_multiclass"
+   ]
+  },
+  {
+   "id": "E02",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/metrics/_classification.py::hinge_loss",
+   "file": "sklearn/metrics/_classification.py",
+   "qual": "hinge_loss",
+   "line": 3409,
+   "key": [
+    "sklearn/preprocessing/_label.py::LabelBinarizer",
+    "sklearn/preprocessing/_label.py::LabelBinarizer.fit_transform",
+    "sklearn/preprocessing/_label.py::LabelEncoder",
+    "sklearn/preprocessing/_label.py::LabelEncoder.fit",
+    "sklearn/preprocessing/_label.py::LabelEncoder.transform",
+    "sklearn/utils/validation.py::check_array",
+    "sklearn/utils/validation.py::check_consistent_length",
+    "sklearn/utils/validation.py::column_or_1d"
+   ]
+  },
+  {
+   "id": "E03",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/feature_extraction/text.py::CountVectorizer.transform",
+   "file": "sklearn/feature_extraction/text.py",
+   "qual": "CountVectorizer.transform",
+   "line": 1408,
+   "key": [
+    "sklearn/feature_extraction/text.py::CountVectorizer._count_vocab",
+    "sklearn/feature_extraction/text.py::_VectorizerMixin._check_vocabulary"
+   ]
+  },
+  {
+   "id": "E04",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/base.py::OutlierMixin.fit_predict",
+   "file": "sklearn/base.py",
+   "qual": "OutlierMixin.fit_predict",
+   "line": 1079,
+   "key": [
+    "sklearn/tests/test_base.py::test_outlier_mixin_fit_predict_with_metadata_in_predict.CustomOutlierDetector.fit",
+    "sklearn/tests/test_base.py::test_outlier_mixin_fit_predict_with_metadata_in_predict.CustomOutlierDetector.predict",
+    "sklearn/utils/_metadata_requests.py::MetadataRequest.consumes",
+    "sklearn/utils/_metadata_requests.py::_MetadataRequester.get_metadata_routing",
+    "sklearn/utils/_metadata_requests.py::_routing_enabled"
+   ]
+  },
+  {
+   "id": "E05",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_search.py::BaseSearchCV._format_results",
+   "file": "sklearn/model_selection/_search.py",
+   "qual": "BaseSearchCV._format_results",
+   "line": 1111,
+   "key": [
+    "sklearn/model_selection/_search.py::BaseSearchCV._format_results._store",
+    "sklearn/model_selection/_search.py::_yield_masked_array_for_each_param",
+    "sklearn/model_selection/_validation.py::_aggregate_score_dicts",
+    "sklearn/model_selection/_validation.py::_normalize_score_results"
+   ]
+  },
+  {
+   "id": "R03",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/_repr_html/estimator.py::_write_label_html",
+   "file": "sklearn/utils/_repr_html/estimator.py",
+   "qual": "_write_label_html",
+   "line": 108,
+   "key": [
+    "sklearn/utils/_repr_html/base.py::ReprHTMLMixin._repr_html_inner",
+    "sklearn/utils/_repr_html/base.py::ReprHTMLMixin._repr_mimebundle_",
+    "sklearn/utils/_repr_html/estimator.py::_write_estimator_html",
+    "sklearn/utils/_repr_html/estimator.py::estimator_html_repr"
+   ]
+  },
+  {
+   "id": "E06",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._get_curve_scorer",
+   "file": "sklearn/model_selection/_classification_threshold.py",
+   "qual": "TunedThresholdClassifierCV._get_curve_scorer",
+   "line": 877,
+   "key": [
+    "sklearn/metrics/_scorer.py::_CurveScorer.from_scorer",
+    "sklearn/metrics/_scorer.py::check_scoring",
+    "sklearn/model_selection/_classification_threshold.py::BaseThresholdClassifier._get_response_method"
+   ]
+  },
+  {
+   "id": "E07",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/metrics/_classification.py::zero_one_loss",
+   "file": "sklearn/metrics/_classification.py",
+   "qual": "zero_one_loss",
+   "line": 1306,
+   "key": [
+    "sklearn/metrics/_classification.py::accuracy_score",
+    "sklearn/utils/_array_api.py::get_namespace",
+    "sklearn/utils/validation.py::_num_samples"
+   ]
+  },
+  {
+   "id": "R04",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/_loss/link.py::Interval.includes",
+   "file": "sklearn/_loss/link.py",
+   "qual": "Interval.includes",
+   "line": 32,
+   "key": [
+    "sklearn/_loss/loss.py::BaseLoss.in_y_true_range",
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/linear_model/_glm/glm.py::_GeneralizedLinearRegressor.__sklearn_tags__",
+    "sklearn/linear_model/_glm/glm.py::_GeneralizedLinearRegressor.fit",
+    "sklearn/linear_model/_glm/glm.py::_GeneralizedLinearRegressor.score",
+    "sklearn/utils/_tags.py::get_tags"
+   ]
+  },
+  {
+   "id": "T02",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/linear_model/_coordinate_descent.py::MultiTaskElasticNetCV.__init__",
+   "file": "sklearn/linear_model/_coordinate_descent.py",
+   "qual": "MultiTaskElasticNetCV.__init__",
+   "line": 3121,
+   "key": [
+    "sklearn/linear_model/tests/test_common.py::test_balance_property",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_1d_multioutput_enet_and_multitask_enet_cv",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_cv_estimators_reject_params_with_no_routing_enabled",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_enet_l1_ratio",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_enet_path",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_linear_model_cv_alphas",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_linear_model_cv_alphas_n_alphas_unset",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_linear_model_cv_deprecated_alphas_none",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_linear_model_cv_deprecated_n_alphas",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_multitask_cv_estimators_with_sample_weight",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_multitask_enet_and_lasso_cv",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_uniform_targets"
+   ]
+  },
+  {
+   "id": "T03",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/_testing.py::create_memmap_backed_data",
+   "file": "sklearn/utils/_testing.py",
+   "qual": "create_memmap_backed_data",
+   "line": 405,
+   "key": [
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_lasso_readonly_data",
+    "sklearn/linear_model/tests/test_coordinate_descent.py::test_multi_task_lasso_readonly_data",
+    "sklearn/linear_model/tests/test_least_angle.py::test_lars_path_readonly_data",
+    "sklearn/linear_model/tests/test_sparse_coordinate_descent.py::test_sparse_read_only_buffer",
+    "sklearn/metrics/tests/test_pairwise_distances_reduction.py::test_memmap_backed_data",
+    "sklearn/tree/tests/test_tree.py::test_apply_path_readonly_all_trees"
+   ]
+  },
+  {
+   "id": "R05",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py::HistGradientBoostingClassifier.predict",
+   "file": "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+   "qual": "HistGradientBoostingClassifier.predict",
+   "line": 2214,
+   "key": [
+    "sklearn/base.py::ClassifierMixin.score",
+    "sklearn/dummy.py::DummyClassifier.score",
+    "sklearn/linear_model/_logistic.py::LogisticRegressionCV.fit.<genexpr>",
+    "sklearn/linear_model/_logistic.py::_log_reg_scoring_path",
+    "sklearn/linear_model/_stochastic_gradient.py::_ValidationScoreCallback.__call__",
+    "sklearn/metrics/_scorer.py::_MultimetricScorer.__call__",
+    "sklearn/metrics/_scorer.py::_PassthroughScorer.__call__",
+    "sklearn/model_selection/_search.py::BaseSearchCV.score",
+    "sklearn/model_selection/_validation.py::_permutation_test_score",
+    "sklearn/model_selection/_validation.py::_score",
+    "sklearn/neighbors/_classification.py::KNeighborsClassifier.score",
+    "sklearn/pipeline.py::Pipeline.score",
+    "sklearn/utils/parallel.py::_FuncWrapper.__call__"
+   ]
+  },
+  {
+   "id": "E08",
+   "kind": "callers",
+   "ask": "E",
+   "pkg": "sklearn",
+   "target": "sklearn/metrics/pairwise.py::sigmoid_kernel",
+   "file": "sklearn/metrics/pairwise.py",
+   "qual": "sigmoid_kernel",
+   "line": 1509,
+   "key": [
+    "sklearn/metrics/pairwise.py::check_pairwise_arrays",
+    "sklearn/utils/_array_api.py::_modify_in_place_if_numpy",
+    "sklearn/utils/_array_api.py::get_namespace",
+    "sklearn/utils/extmath.py::safe_sparse_dot"
+   ]
+  },
+  {
+   "id": "R06",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/externals/array_api_compat/common/_aliases.py::sort",
+   "file": "sklearn/externals/array_api_compat/common/_aliases.py",
+   "qual": "sort",
+   "line": 499,
+   "key": [
+    "sklearn/externals/array_api_compat/_internal.py::get_xp.inner.wrapped_f",
+    "sklearn/metrics/_classification.py::_one_hot_encoding_multiclass_target",
+    "sklearn/metrics/_plot/precision_recall_curve.py::PrecisionRecallDisplay.from_predictions",
+    "sklearn/metrics/_ranking.py::_multiclass_roc_auc_score",
+    "sklearn/metrics/_ranking.py::average_precision_score",
+    "sklearn/metrics/_ranking.py::roc_auc_score",
+    "sklearn/metrics/_scorer.py::_Scorer._score",
+    "sklearn/preprocessing/_label.py::LabelBinarizer.fit_transform",
+    "sklearn/preprocessing/_label.py::LabelBinarizer.transform",
+    "sklearn/preprocessing/_label.py::label_binarize",
+    "sklearn/utils/_param_validation.py::validate_params.decorator.wrapper"
+   ]
+  },
+  {
+   "id": "T04",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_split.py::RepeatedKFold.__init__",
+   "file": "sklearn/model_selection/_split.py",
+   "qual": "RepeatedKFold.__init__",
+   "line": 1736,
+   "key": [
+    "sklearn/model_selection/tests/test_split.py::test_2d_y",
+    "sklearn/model_selection/tests/test_split.py::test_get_n_splits_for_repeated_kfold",
+    "sklearn/model_selection/tests/test_split.py::test_repeated_cv_repr",
+    "sklearn/model_selection/tests/test_split.py::test_repeated_cv_value_errors",
+    "sklearn/model_selection/tests/test_split.py::test_repeated_kfold_determinstic_split"
+   ]
+  },
+  {
+   "id": "R07",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/base.py::ClassifierMixin.score",
+   "file": "sklearn/base.py",
+   "qual": "ClassifierMixin.score",
+   "line": 540,
+   "key": [
+    "sklearn/dummy.py::DummyClassifier.score",
+    "sklearn/linear_model/_logistic.py::LogisticRegressionCV.fit",
+    "sklearn/linear_model/_logistic.py::LogisticRegressionCV.fit.<genexpr>",
+    "sklearn/linear_model/_logistic.py::_log_reg_scoring_path",
+    "sklearn/linear_model/_stochastic_gradient.py::_ValidationScoreCallback.__call__",
+    "sklearn/metrics/_scorer.py::_MultimetricScorer.__call__",
+    "sklearn/metrics/_scorer.py::_PassthroughScorer.__call__",
+    "sklearn/model_selection/_search.py::BaseSearchCV.score",
+    "sklearn/model_selection/_validation.py::_fit_and_score",
+    "sklearn/model_selection/_validation.py::_incremental_fit_estimator",
+    "sklearn/model_selection/_validation.py::_permutation_test_score",
+    "sklearn/model_selection/_validation.py::_score",
+    "sklearn/model_selection/_validation.py::permutation_test_score",
+    "sklearn/model_selection/_validation.py::permutation_test_score.<genexpr>",
+    "sklearn/neighbors/_classification.py::KNeighborsClassifier.score",
+    "sklearn/pipeline.py::Pipeline.score",
+    "sklearn/utils/parallel.py::_FuncWrapper.__call__"
+   ]
+  },
+  {
+   "id": "R08",
+   "kind": "callers",
+   "ask": "R",
+   "pkg": "sklearn",
+   "target": "sklearn/compose/_column_transformer.py::ColumnTransformer.fit_transform",
+   "file": "sklearn/compose/_column_transformer.py",
+   "qual": "ColumnTransformer.fit_transform",
+   "line": 945,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/compose/_column_transformer.py::ColumnTransformer._call_func_on_transformers",
+    "sklearn/compose/_column_transformer.py::ColumnTransformer.transform",
+    "sklearn/pipeline.py::FeatureUnion._parallel_func",
+    "sklearn/pipeline.py::FeatureUnion._parallel_func.<genexpr>",
+    "sklearn/pipeline.py::Pipeline._fit",
+    "sklearn/pipeline.py::Pipeline.fit",
+    "sklearn/pipeline.py::Pipeline.fit_predict",
+    "sklearn/pipeline.py::Pipeline.fit_transform",
+    "sklearn/pipeline.py::_fit_transform_one",
+    "sklearn/utils/_set_output.py::_wrap_method_output.wrapped",
+    "sklearn/utils/parallel.py::_FuncWrapper.__call__"
+   ]
+  },
+  {
+   "id": "T05",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/tree/_export.py::_BaseTreeExporter.node_to_str",
+   "file": "sklearn/tree/_export.py",
+   "qual": "_BaseTreeExporter.node_to_str",
+   "line": 297,
+   "key": [
+    "sklearn/tree/tests/test_export.py::test_friedman_mse_in_graphviz",
+    "sklearn/tree/tests/test_export.py::test_graphviz_errors",
+    "sklearn/tree/tests/test_export.py::test_graphviz_feature_class_names_array_support",
+    "sklearn/tree/tests/test_export.py::test_graphviz_toy",
+    "sklearn/tree/tests/test_export.py::test_plot_tree_entropy",
+    "sklearn/tree/tests/test_export.py::test_plot_tree_gini",
+    "sklearn/tree/tests/test_export.py::test_precision"
+   ]
+  },
+  {
+   "id": "T06",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/preprocessing/_data.py::StandardScaler.inverse_transform",
+   "file": "sklearn/preprocessing/_data.py",
+   "qual": "StandardScaler.inverse_transform",
+   "line": 1120,
+   "key": [
+    "sklearn/preprocessing/tests/test_common.py::test_missing_value_handling",
+    "sklearn/preprocessing/tests/test_data.py::test_partial_fit_sparse_input",
+    "sklearn/preprocessing/tests/test_data.py::test_power_transformer_1d",
+    "sklearn/preprocessing/tests/test_data.py::test_power_transformer_2d",
+    "sklearn/preprocessing/tests/test_data.py::test_power_transformer_copy_False",
+    "sklearn/preprocessing/tests/test_data.py::test_power_transformer_copy_True",
+    "sklearn/preprocessing/tests/test_data.py::test_power_transformer_inverse",
+    "sklearn/preprocessing/tests/test_data.py::test_scale_sparse_with_mean_raise_exception",
+    "sklearn/preprocessing/tests/test_data.py::test_scaler_2d_arrays",
+    "sklearn/preprocessing/tests/test_data.py::test_scaler_int",
+    "sklearn/preprocessing/tests/test_data.py::test_scaler_without_centering",
+    "sklearn/preprocessing/tests/test_data.py::test_standard_check_array_of_inverse_transform",
+    "sklearn/preprocessing/tests/test_data.py::test_standard_scaler_1d",
+    "sklearn/preprocessing/tests/test_data.py::test_standard_scaler_raise_error_for_1d_input",
+    "sklearn/preprocessing/tests/test_data.py::test_standard_scaler_trasform_with_partial_fit",
+    "sklearn/preprocessing/tests/test_data.py::test_yeo_johnson_inverse_transform_warning"
+   ]
+  },
+  {
+   "id": "T07",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.from_estimator",
+   "file": "sklearn/metrics/_plot/confusion_matrix.py",
+   "qual": "ConfusionMatrixDisplay.from_estimator",
+   "line": 205,
+   "key": [
+    "sklearn/metrics/_plot/tests/test_common_curve_display.py::test_classifier_display_curve_named_constructor_return_type",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_display",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_display_custom_labels",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_display_plotting",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_display_validation",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_pipeline",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_text_kw",
+    "sklearn/metrics/_plot/tests/test_confusion_matrix_display.py::test_confusion_matrix_with_unknown_labels"
+   ]
+  },
+  {
+   "id": "T08",
+   "kind": "tests",
+   "ask": "T",
+   "pkg": "sklearn",
+   "target": "sklearn/metrics/_ranking.py::_tie_averaged_dcg",
+   "file": "sklearn/metrics/_ranking.py",
+   "qual": "_tie_averaged_dcg",
+   "line": 1654,
+   "key": [
+    "sklearn/metrics/tests/test_common.py::test_continuous_multilabel_multioutput_permutations_invariance",
+    "sklearn/metrics/tests/test_common.py::test_multilabel_sample_weight_invariance",
+    "sklearn/metrics/tests/test_common.py::test_returned_value_consistency",
+    "sklearn/metrics/tests/test_common.py::test_sample_order_invariance_multilabel_and_multioutput",
+    "sklearn/metrics/tests/test_ranking.py::test_dcg_score",
+    "sklearn/metrics/tests/test_ranking.py::test_dcg_ties",
+    "sklearn/metrics/tests/test_ranking.py::test_ndcg_invariant",
+    "sklearn/metrics/tests/test_ranking.py::test_ndcg_score",
+    "sklearn/metrics/tests/test_ranking.py::test_ndcg_toy_examples"
+   ]
+  }
+ ],
+ "meta": {
+  "note": "the tests questions are graded with ../plain-search/questions.json meta.sklearn (run_files, outcome)"
+ }
+}

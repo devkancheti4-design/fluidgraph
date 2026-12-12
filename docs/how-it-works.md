@@ -7,7 +7,7 @@
    *sure*, *likely* or *no link*.
 3. **Answer.** Lookups read the graph. Each one first reads whatever changed since the last.
 
-## The four laws
+## The five laws
 
 A law is a table of 256 answers, one for each combination of eight facts. The same facts always give the same answer, on
 any machine.
@@ -18,6 +18,7 @@ any machine.
 | BOLT | whether a search result deserves an extra line | what an assistant opened next after its searches |
 | REL | how well a piece of code fits a question | questions on eight Python codebases |
 | CTRL | whether the code itself answers a question | the same questions |
+| TESTS | whether a test that `tests` finds really runs a definition (sure, maybe, or left out) | which tests really entered which functions while the tests of two Python packages ran |
 
 `fluidgraph doctor` checks that the tables are unchanged.
 

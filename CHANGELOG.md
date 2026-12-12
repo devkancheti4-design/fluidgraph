@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 (on GitHub, not yet on PyPI)
+
+- `tests` finds more of the tests that really run a definition: it also follows calls whose object is chosen at run
+  time, pytest fixtures a test takes by name, and tests whose text names the definition.
+- A new law, TESTS, splits what it finds into **sure** and **maybe**, and leaves out tests that are only distantly
+  connected (`--all` lists them). Before, every test that could reach a definition was listed as if it did.
+- New benchmarks: Claude Code with four kinds of question (bench/claude-code-suite), 109 libraries at scale
+  (bench/scale), and a 3-million-token question with no model (bench/large-context).
+
 ## 1.0.3
 
 - FluidGraph is now licensed under the Apache License 2.0.

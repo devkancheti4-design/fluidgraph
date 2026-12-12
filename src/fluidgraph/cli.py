@@ -348,21 +348,31 @@ def do_callees(args):
 
 
 def do_tests(args):
-    from . import say
+    from . import laws, reach, say
     p, g = open_graph(args)
+    r = reach.Reach(g)
 
     def show(n):
-        rows = g.tests(n)
-        by = {}
-        for d, x in rows:
-            by.setdefault(x.path, []).append(x)
-        out = []
-        for path, xs in by.items():
-            called = [x.qual for x in xs if x.id > 0]
-            more = 0 if args.all else max(0, len(called) - 6)
-            out.append(f"{path}  {', '.join(called[:len(called) - more])}" + (f", … {more} more" if more else ""))
+        found = [(x, laws.TESTS[w & 255]) for x, w in r.tests(n)]
+        if args.all:
+            found = [(x, max(v, 1)) for x, v in found]
+        out, data = [], []
+        for level, head in ((2, "sure"), (1, "maybe (reached only through a call chosen at run time, or it names it; open to check)")):
+            by = {}
+            for x, v in found:
+                if v == level:
+                    by.setdefault(x.path, []).append(x.qual)
+            if by:
+                out.append(head + ":")
+                for path, qs in by.items():
+                    more = 0 if args.all else max(0, len(qs) - 8)
+                    out.append(f"  {path}  {', '.join(qs[:len(qs) - more])}" + (f", … {more} more" if more else ""))
+        left = sum(1 for _, v in found if v < 1)
+        if left:
+            out.append(f"({left} more tests are only distantly connected; --all lists them)")
         out = say.cap(out, 0 if args.all else 40)
-        put(args, out or [f"no test is seen to reach {n.qual}"], [as_dict(x) for _, x in rows])
+        data = [dict(as_dict(x), sure=v == 2) for x, v in found if v >= 1]
+        put(args, out or [f"no test is seen to reach {n.qual}; tests built at run time are not seen, so search the tests for its name"], data)
     return several(args, g, show)
 
 

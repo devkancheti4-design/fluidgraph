@@ -1,0 +1,250 @@
+{
+ "seed": "reach:2026-12-12",
+ "questions": [
+  {
+   "id": "R01",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_next_unindented_line.is_unindented",
+   "file": "sklearn/externals/_numpydoc/docscrape.py",
+   "qual": "Reader.read_to_next_unindented_line.is_unindented",
+   "line": 85,
+   "key": [
+    "sklearn/externals/_numpydoc/docscrape.py::NumpyDocString._parse_param_list",
+    "sklearn/externals/_numpydoc/docscrape.py::NumpyDocString._parse_summary",
+    "sklearn/externals/_numpydoc/docscrape.py::NumpyDocString._read_to_next_section",
+    "sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_condition",
+    "sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_next_empty_line",
+    "sklearn/externals/_numpydoc/docscrape.py::Reader.read_to_next_unindented_line"
+   ]
+  },
+  {
+   "id": "R02",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/linear_model/_ridge.py::_solve_cholesky",
+   "file": "sklearn/linear_model/_ridge.py",
+   "qual": "_solve_cholesky",
+   "line": 216,
+   "key": [
+    "sklearn/linear_model/_ridge.py::Ridge.fit",
+    "sklearn/linear_model/_ridge.py::RidgeClassifier.fit",
+    "sklearn/linear_model/_ridge.py::_BaseRidge.fit",
+    "sklearn/linear_model/_ridge.py::_ridge_regression",
+    "sklearn/linear_model/_ridge.py::ridge_regression",
+    "sklearn/utils/_param_validation.py::validate_params.decorator.wrapper"
+   ]
+  },
+  {
+   "id": "R03",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/preprocessing/_label.py::_inverse_binarize_multiclass",
+   "file": "sklearn/preprocessing/_label.py",
+   "qual": "_inverse_binarize_multiclass",
+   "line": 693,
+   "key": [
+    "sklearn/base.py::ClassifierMixin.score",
+    "sklearn/linear_model/_ridge.py::_RidgeClassifierMixin.predict",
+    "sklearn/model_selection/_validation.py::_fit_and_predict",
+    "sklearn/multiclass.py::OneVsRestClassifier.predict",
+    "sklearn/pipeline.py::Pipeline.predict",
+    "sklearn/preprocessing/_label.py::LabelBinarizer.inverse_transform",
+    "sklearn/utils/_response.py::_get_response_values"
+   ]
+  },
+  {
+   "id": "R04",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/model_selection/_split.py::_pprint",
+   "file": "sklearn/model_selection/_split.py",
+   "qual": "_pprint",
+   "line": 2963,
+   "key": [
+    "sklearn/model_selection/_split.py::BaseCrossValidator.__repr__",
+    "sklearn/model_selection/_split.py::BaseShuffleSplit.__repr__",
+    "sklearn/model_selection/_split.py::_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py::_build_repr"
+   ]
+  },
+  {
+   "id": "R05",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/linear_model/_coordinate_descent.py::_path_residuals",
+   "file": "sklearn/linear_model/_coordinate_descent.py",
+   "qual": "_path_residuals",
+   "line": 1399,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/linear_model/_coordinate_descent.py::ElasticNetCV.fit",
+    "sklearn/linear_model/_coordinate_descent.py::LassoCV.fit",
+    "sklearn/linear_model/_coordinate_descent.py::LinearModelCV.fit",
+    "sklearn/linear_model/_coordinate_descent.py::LinearModelCV.fit.<genexpr>",
+    "sklearn/linear_model/_coordinate_descent.py::MultiTaskElasticNetCV.fit",
+    "sklearn/linear_model/_coordinate_descent.py::MultiTaskLassoCV.fit",
+    "sklearn/utils/parallel.py::_FuncWrapper.__call__"
+   ]
+  },
+  {
+   "id": "R06",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/neural_network/_base.py::inplace_identity",
+   "file": "sklearn/neural_network/_base.py",
+   "qual": "inplace_identity",
+   "line": 11,
+   "key": [
+    "sklearn/neural_network/_multilayer_perceptron.py::BaseMultilayerPerceptron._backprop",
+    "sklearn/neural_network/_multilayer_perceptron.py::BaseMultilayerPerceptron._fit_stochastic",
+    "sklearn/neural_network/_multilayer_perceptron.py::BaseMultilayerPerceptron._forward_pass",
+    "sklearn/neural_network/_multilayer_perceptron.py::BaseMultilayerPerceptron._forward_pass_fast",
+    "sklearn/neural_network/_multilayer_perceptron.py::MLPRegressor._predict",
+    "sklearn/neural_network/_multilayer_perceptron.py::MLPRegressor.predict"
+   ]
+  },
+  {
+   "id": "R07",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/preprocessing/_label.py::MultiLabelBinarizer._build_cache",
+   "file": "sklearn/preprocessing/_label.py",
+   "qual": "MultiLabelBinarizer._build_cache",
+   "line": 970,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/datasets/_samples_generator.py::make_multilabel_classification",
+    "sklearn/preprocessing/_label.py::MultiLabelBinarizer.fit_transform",
+    "sklearn/preprocessing/_label.py::MultiLabelBinarizer.transform",
+    "sklearn/utils/_param_validation.py::validate_params.decorator.wrapper"
+   ]
+  },
+  {
+   "id": "R08",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/linear_model/_least_angle.py::LassoLarsIC._estimate_noise_variance",
+   "file": "sklearn/linear_model/_least_angle.py",
+   "qual": "LassoLarsIC._estimate_noise_variance",
+   "line": 2315,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/linear_model/_least_angle.py::LassoLarsIC.fit",
+    "sklearn/model_selection/_classification_threshold.py::TunedThresholdClassifierCV._fit",
+    "sklearn/model_selection/_classification_threshold.py::_fit_and_score_over_thresholds",
+    "sklearn/model_selection/_search.py::BaseSearchCV.fit",
+    "sklearn/model_selection/_validation.py::_fit_and_predict",
+    "sklearn/model_selection/_validation.py::_fit_and_score",
+    "sklearn/model_selection/_validation.py::_permutation_test_score",
+    "sklearn/pipeline.py::Pipeline.fit",
+    "sklearn/utils/_testing.py::_IgnoreWarnings.__call__.wrapper"
+   ]
+  },
+  {
+   "id": "R09",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/_plotting.py::_validate_style_kwargs",
+   "file": "sklearn/utils/_plotting.py",
+   "qual": "_validate_style_kwargs",
+   "line": 297,
+   "key": [
+    "sklearn/calibration.py::CalibrationDisplay.from_estimator",
+    "sklearn/calibration.py::CalibrationDisplay.from_predictions",
+    "sklearn/calibration.py::CalibrationDisplay.plot",
+    "sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.from_estimator",
+    "sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.from_predictions",
+    "sklearn/metrics/_plot/confusion_matrix.py::ConfusionMatrixDisplay.plot",
+    "sklearn/metrics/_plot/precision_recall_curve.py::PrecisionRecallDisplay.from_estimator",
+    "sklearn/metrics/_plot/precision_recall_curve.py::PrecisionRecallDisplay.from_predictions",
+    "sklearn/metrics/_plot/precision_recall_curve.py::PrecisionRecallDisplay.plot",
+    "sklearn/metrics/_plot/regression.py::PredictionErrorDisplay.from_estimator",
+    "sklearn/metrics/_plot/regression.py::PredictionErrorDisplay.from_predictions",
+    "sklearn/metrics/_plot/regression.py::PredictionErrorDisplay.plot",
+    "sklearn/metrics/_plot/roc_curve.py::RocCurveDisplay.from_cv_results",
+    "sklearn/metrics/_plot/roc_curve.py::RocCurveDisplay.from_estimator",
+    "sklearn/metrics/_plot/roc_curve.py::RocCurveDisplay.from_predictions",
+    "sklearn/metrics/_plot/roc_curve.py::RocCurveDisplay.plot",
+    "sklearn/utils/_plotting.py::_BinaryClassifierCurveDisplayMixin._validate_curve_kwargs"
+   ]
+  },
+  {
+   "id": "R10",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/linear_model/_base.py::_rescale_data",
+   "file": "sklearn/linear_model/_base.py",
+   "qual": "_rescale_data",
+   "line": 219,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/linear_model/_base.py::LinearRegression.fit",
+    "sklearn/linear_model/_base.py::_pre_fit",
+    "sklearn/linear_model/_base.py::_preprocess_data",
+    "sklearn/linear_model/_bayes.py::ARDRegression.fit",
+    "sklearn/linear_model/_bayes.py::BayesianRidge.fit",
+    "sklearn/linear_model/_coordinate_descent.py::ElasticNet.fit",
+    "sklearn/linear_model/_coordinate_descent.py::LinearModelCV.fit",
+    "sklearn/linear_model/_coordinate_descent.py::MultiTaskElasticNet.fit",
+    "sklearn/linear_model/_coordinate_descent.py::_path_residuals",
+    "sklearn/linear_model/_coordinate_descent.py::enet_path",
+    "sklearn/linear_model/_least_angle.py::Lars._fit",
+    "sklearn/linear_model/_least_angle.py::Lars.fit",
+    "sklearn/linear_model/_least_angle.py::LarsCV.fit",
+    "sklearn/linear_model/_least_angle.py::LassoLarsIC._estimate_noise_variance",
+    "sklearn/linear_model/_least_angle.py::LassoLarsIC.fit",
+    "sklearn/linear_model/_omp.py::OrthogonalMatchingPursuit.fit",
+    "sklearn/linear_model/_ransac.py::RANSACRegressor.fit",
+    "sklearn/linear_model/_ridge.py::Ridge.fit",
+    "sklearn/linear_model/_ridge.py::RidgeClassifier.fit",
+    "sklearn/linear_model/_ridge.py::_BaseRidge.fit",
+    "sklearn/linear_model/_ridge.py::_BaseRidgeCV.fit",
+    "sklearn/linear_model/_ridge.py::_RidgeGCV.fit",
+    "sklearn/linear_model/_ridge.py::_ridge_regression",
+    "sklearn/linear_model/_ridge.py::ridge_regression",
+    "sklearn/pipeline.py::Pipeline.fit",
+    "sklearn/utils/_param_validation.py::validate_params.decorator.wrapper",
+    "sklearn/utils/_testing.py::_IgnoreWarnings.__call__.wrapper"
+   ]
+  },
+  {
+   "id": "R11",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/utils/fixes.py::_sparse_nan_min_max",
+   "file": "sklearn/utils/fixes.py",
+   "qual": "_sparse_nan_min_max",
+   "line": 96,
+   "key": [
+    "sklearn/base.py::_fit_context.decorator.wrapper",
+    "sklearn/feature_extraction/text.py::TfidfTransformer.transform",
+    "sklearn/metrics/pairwise.py::cosine_similarity",
+    "sklearn/metrics/pairwise.py::paired_cosine_distances",
+    "sklearn/preprocessing/_data.py::MaxAbsScaler.fit",
+    "sklearn/preprocessing/_data.py::MaxAbsScaler.partial_fit",
+    "sklearn/preprocessing/_data.py::Normalizer.transform",
+    "sklearn/preprocessing/_data.py::normalize",
+    "sklearn/preprocessing/_label.py::LabelBinarizer.inverse_transform",
+    "sklearn/preprocessing/_label.py::_inverse_binarize_multiclass",
+    "sklearn/utils/_param_validation.py::validate_params.decorator.wrapper",
+    "sklearn/utils/sparsefuncs.py::min_max_axis"
+   ]
+  },
+  {
+   "id": "R12",
+   "kind": "callers",
+   "pkg": "sklearn",
+   "target": "sklearn/feature_extraction/text.py::_check_stop_list",
+   "file": "sklearn/feature_extraction/text.py",
+   "qual": "_check_stop_list",
+   "line": 199,
+   "key": [
+    "sklearn/feature_extraction/text.py::CountVectorizer._count_vocab",
+    "sklearn/feature_extraction/text.py::_VectorizerMixin.build_analyzer",
+    "sklearn/feature_extraction/text.py::_VectorizerMixin.get_stop_words"
+   ]
+  }
+ ],
+ "meta": {}
+}
