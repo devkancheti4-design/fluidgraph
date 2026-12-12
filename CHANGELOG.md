@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- FluidGraph is now licensed under the Apache License 2.0.
+- A clearer README, and a website: https://devkancheti4-design.github.io/fluidgraph-site/
+
 ## 1.0.2
 
 - A bare call of one of Python's own names, such as `open(...)` or `next(...)`, links to your code only when that file

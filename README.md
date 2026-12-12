@@ -1,9 +1,18 @@
 # FluidGraph
 
-A graph of your codebase that bolts onto your coding assistant.
+**A map of your code for your coding assistant.** FluidGraph reads your project and records what calls what. Then you,
+or your assistant, can ask:
 
-It knows what calls a function, what a change would break and which tests to run. It reads your source with fixed rules:
-no model, no network, no dependencies.
+- **Who uses this function?**
+- **What breaks if I change it?**
+- **Which tests should I run?**
+
+It runs on your machine. There is no AI model inside it, it makes no network calls, and it needs nothing but Python 3.10
+or newer.
+
+[Website](https://devkancheti4-design.github.io/fluidgraph-site/) ·
+[All commands](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/commands.md) ·
+[Changelog](https://github.com/devkancheti4-design/fluidgraph/blob/main/CHANGELOG.md)
 
 ```console
 $ fluidgraph affected round_up
@@ -17,91 +26,114 @@ directly:
   shop/cart.py:28  checkout  calls Cart.total
 ```
 
-## Install
+## Get started
+
+**1. Install it.**
 
 ```bash
-uv tool install fluidgraph
+pip install fluidgraph
 ```
 
-or `pipx install fluidgraph`, or `pip install fluidgraph`. Then, in your project:
+`uv tool install fluidgraph` and `pipx install fluidgraph` work too.
+
+**2. Build the graph.** In your project's folder:
 
 ```bash
 fluidgraph build
 ```
 
+This makes a `.fluidgraph/` folder. Git ignores it.
+
+**3. Connect your assistant.**
+
 ```bash
 fluidgraph install claude
 ```
 
-`install` takes any of [41 assistants](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/assistants.md): Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot,
-VS Code, Windsurf, Cline, Zed, Kiro and more. Add `-g` to set it up for all your projects. `fluidgraph uninstall` takes
-out exactly what was added.
+Use `codex`, `cursor`, `gemini`, `copilot`, `windsurf` or any of the
+[41 assistants](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/assistants.md). Add `-g` to connect it
+in all your projects. `fluidgraph uninstall claude` removes exactly what was added.
 
-## What the assistant gets
+That's all. The graph keeps itself up to date: every lookup first reads the files that changed.
 
-| | What it does | Where |
+## What your assistant gets
+
+| Part | What it does | Works with |
 |---|---|---|
-| **Hooks** | After a search, an edit or a prompt, they add a line of fact when one is worth it. Otherwise they are silent. | 7 assistants |
-| **MCP server** | Six tools: `map`, `graph`, `find`, `get`, `ask`, `build` | 36 assistants |
-| **Skill** | A short page on the commands, read only when needed | 40 assistants |
+| **Hooks** | After your assistant searches, edits or reads your prompt, a hook may add a few lines of fact, such as where a function is used. It stays silent when it has nothing useful to add. | 7 assistants |
+| **MCP server** | Six tools the assistant can call: `map`, `graph`, `find`, `get`, `ask`, `build`. | 36 assistants |
+| **Skill** | A short page on the commands, read only when needed. | 40 assistants |
 
-After a search, a hook might add:
+For example, after a search for `with_tax`, the assistant also sees:
 
 ```text
 From the code graph:
 shop/money.py:12-14 with_tax; used by shop/cart.py:21 total
 ```
 
-After an edit that changes a function's parameters:
+And after an edit that changes a function's parameters, it sees what still calls the old form:
 
 ```text
 From the code graph:
 with_tax changed its signature; used by shop/cart.py:21
 ```
 
-Hooks never block or replace a search, and never repeat what it already showed. If anything goes wrong, they print nothing.
+Hooks never block or replace a search, and never repeat what the assistant has already seen. If anything goes wrong,
+they print nothing.
 
-## What you get
+## Commands you'll use most
 
-| | |
+| Command | What it tells you |
 |---|---|
 | `fluidgraph map` | the whole codebase on one page |
-| `fluidgraph explain NAME` | what it is, what uses it, what it uses |
-| `fluidgraph affected NAME` | everything a change would reach |
-| `fluidgraph diff` | what your uncommitted work reaches, and the tests to run |
-| `fluidgraph path A B` | how two things connect |
-| `fluidgraph ask "..."` | an answer, when the code settles it; otherwise the likeliest code |
-| `fluidgraph html` | a map to open in a browser, in one offline file |
+| `fluidgraph explain NAME` | what it is, what uses it, and what it uses |
+| `fluidgraph callers NAME` | everything that uses it |
+| `fluidgraph affected NAME` | everything a change to it would reach |
+| `fluidgraph diff` | what your uncommitted changes reach, and the tests to run |
+| `fluidgraph path A B` | how two pieces of code are connected |
+| `fluidgraph ask "QUESTION"` | the answer, if the code settles it; otherwise the most relevant code |
+| `fluidgraph html` | an interactive map to open in your browser, saved as one offline file |
 
-[All the commands](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/commands.md) · [How it works](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/how-it-works.md)
+A NAME can be `round_up`, `Cart.total`, `shop/money.py:round_up` or `shop/money.py:8`.
+[All commands](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/commands.md)
 
-The graph stays up to date by itself: each lookup first reads whatever changed.
+## How it works
 
-## Measured
+1. **Read.** FluidGraph reads every file in 32 languages and records each function, class, call, import and base class.
+   Python is read with Python's own parser; the other languages with simpler rules.
+2. **Link.** The same name can be defined in many places. For each call, FluidGraph works out which definition it means
+   and marks the link as **sure** or **likely**, or makes no link. Lookups show sure links as facts and list likely
+   ones separately.
+3. **Answer.** Lookups follow the links. Each one first reads whatever changed since the last.
 
-Each link in the graph was checked against what programs really called while their own tests ran. These two packages were
-not used in making the rules (26,592 call sites):
+The same code always gives the same graph, on any machine.
+[More detail](https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/how-it-works.md)
+
+## How well it works
+
+The links were checked against the calls programs really made while their own tests ran. The two packages below were
+not used in building FluidGraph (26,592 call sites):
 
 | joblib and SciPy | FluidGraph | Matching by name alone |
 |---|---|---|
-| Links that were right | 95.4% | 22.2% |
-| Real calls found | 73.1% | 84.9% |
+| Of the links drawn, how many were real calls | 95.4% | 22.2% |
+| Of the real calls, how many got a link | 73.1% | 84.9% |
 
-A codebase of 1,231 files and 318,408 lines builds in about 4 seconds on a laptop. A hook takes about 0.15 seconds.
+Matching by name alone finds more calls, but most of what it reports is wrong.
 
-**Not measured yet: whether it saves tokens or improves an assistant's work compared with plain search.**
+Speed: a codebase of 1,231 files and 318,408 lines builds in about 4 seconds on a laptop. A hook takes about 0.15 seconds.
+
+**Not measured yet:** whether FluidGraph saves tokens or improves an assistant's work compared with plain search.
 
 ## Limits
 
-- **It misses some calls.** Python can't always tell from the text which class an object belongs to. `callers` says so,
-  and lists calls that might also count.
-- **Only Python links were measured.** Python is read with its own parser. The other 31 languages are read with lighter
-  rules, and their links were only spot-checked.
-- **The assistants' settings are tested, but not inside every assistant.** Installing and removing was tested for all 41.
-  Only Claude Code was run for real.
+- **It misses some calls.** In Python, the text can't always tell which class an object belongs to. When that happens,
+  `callers` says so and lists the calls that might also count.
+- **Only Python links were measured.** Links in the other 31 languages were only spot-checked.
+- **Only Claude Code was tried for real.** Installing and removing was tested for all 41 assistants.
 - **Windows is untested.**
 
 ## License
 
-Free for personal use, study, non-commercial research and open-source work, and for a 30-day commercial trial. Other use
-needs a paid license: see [LICENSE](https://github.com/devkancheti4-design/fluidgraph/blob/main/LICENSE).
+[Apache 2.0](https://github.com/devkancheti4-design/fluidgraph/blob/main/LICENSE): free to use, change and share, for
+any purpose, including commercial use.

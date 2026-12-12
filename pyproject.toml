@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "A code graph that bolts onto 41 coding assistants: who calls what, what a change reaches, which tests to run. No model, no network, no dependencies."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "LicenseRef-FluidGraph-1.0"
+license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "src/fluidgraph/lvs/LICENSE"]
 authors = [{name = "Devieswar Kancheti"}]
 dependencies = []
@@ -29,7 +29,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/devkancheti4-design/fluidgraph"
+Homepage = "https://devkancheti4-design.github.io/fluidgraph-site/"
+Source = "https://github.com/devkancheti4-design/fluidgraph"
 Documentation = "https://github.com/devkancheti4-design/fluidgraph/blob/main/docs/commands.md"
 Changelog = "https://github.com/devkancheti4-design/fluidgraph/blob/main/CHANGELOG.md"
 Issues = "https://github.com/devkancheti4-design/fluidgraph/issues"
